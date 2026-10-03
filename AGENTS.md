@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep public catalog entries and categories in reusable local data modules, not route JSX, so a future CMS can replace the source without redesigning pages.
+- Keep the WhatsApp number and message URL generation in one service; an unset number opens a shareable draft rather than pretending to contact the business.
+- Forms prepare WhatsApp messages without persisting data because no backend or official contact destination is configured.
