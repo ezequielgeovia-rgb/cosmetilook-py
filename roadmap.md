@@ -1,5 +1,5 @@
 - [x] Estructura comercial con páginas y datos demo reutilizables.
 - [x] Catálogo, filtros, búsqueda y fichas individuales.
 - [x] Contacto y distribución con mensajes preparados para WhatsApp.
-- [ ] Verificación visual y funcional móvil/escritorio.
+- [x] Verificación visual y funcional móvil/escritorio.
 - [ ] Datos reales, número oficial, redes, correo y PDF: pendientes de recibir del cliente.
