@@ -1,24 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CategoryCard, ProductGrid, SectionHeading, WhatsAppLink } from "@/components/site/shared";
+import { categories, products } from "@/data/catalog";
+import { seo } from "@/lib/seo";
+import hero from "@/assets/hero-hair.jpg";
+import detail from "@/assets/hair-detail.jpg";
+export const Route = createFileRoute("/")({ head: () => seo("Productos profesionales para el cuidado capilar en Paraguay", "Descubrí IYOSEI PY: cuidado capilar profesional, categorías y productos en Paraguay."), component: Home });
+function Home() { return <main><section className="hero"><img className="hero-image" src={hero} alt="Cabello largo y brillante en una campaña editorial de cuidado capilar" width="1600" height="1008"/><div className="hero-shade"/><div className="container hero-content"><span className="eyebrow">HAIR CARE PARAGUAY · CUIDADO CAPILAR</span><h1>IYOSEI PY</h1><p className="hero-lead">Cuidado profesional<br/>para tu cabello.</p><p className="hero-copy">Descubrí nuestra línea de productos capilares profesionales y encontrá el tratamiento ideal para cada necesidad.</p><div className="hero-actions"><Button asChild size="lg"><Link to="/productos">Ver productos <ArrowUpRight size={17}/></Link></Button><WhatsAppLink variant="outline" className="hero-outline">Consultar por WhatsApp</WhatsAppLink></div></div><span className="hero-index">01 / 03 — BELLEZA QUE SE SIENTE</span></section><section className="section container"><SectionHeading eyebrow="EXPLORÁ POR NECESIDAD" title="Tu rutina empieza acá" to="/categorias" action="Todas las categorías"/><div className="category-grid home-categories">{categories.slice(0,3).map(c => <CategoryCard key={c.name} category={c}/>)}</div></section><section className="section section-soft"><div className="container"><SectionHeading eyebrow="SELECCIÓN IYOSEI PY" title="Productos destacados" to="/productos" action="Ver todo el catálogo"/><ProductGrid items={products.filter(p => p.featured)}/></div></section><section className="editorial-band"><div className="editorial-image"><img src={detail} alt="Cabello saludable y brillante" loading="lazy" width="912" height="1104"/></div><div className="editorial-content"><span className="eyebrow">SOBRE IYOSEI PY</span><h2>La belleza de cuidar cada detalle.</h2><p>IYOSEI PY acerca soluciones profesionales de cuidado capilar a Paraguay, ofreciendo productos pensados para cuidar, tratar y potenciar la belleza del cabello.</p><Button asChild variant="link" className="text-link"><Link to="/nosotros">Conocé más <ArrowRight size={16}/></Link></Button></div></section><section className="professional-band"><div className="container professional-inner"><div><span className="eyebrow">PARA PROFESIONALES</span><h2>Crezcamos juntos.</h2><p>¿Sos profesional de la peluquería? Conocé nuestras opciones para profesionales y distribución.</p></div><Button asChild size="lg" variant="secondary"><Link to="/distribuidores">Quiero ser distribuidor <ArrowUpRight size={17}/></Link></Button></div></section></main>; }
