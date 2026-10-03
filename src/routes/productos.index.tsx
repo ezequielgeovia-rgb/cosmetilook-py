@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { PageIntro, ProductGrid } from "@/components/site/shared";
 import { products, unique, uniqueArray } from "@/data/catalog";
 import { seo } from "@/lib/seo";
-export const Route = createFileRoute("/productos/")({ validateSearch: (search: Record<string, unknown>) => ({ categoria: typeof search.categoria === "string" ? search.categoria : "" }), head: () => seo("Productos capilares", "Explorá el catálogo demostrativo de IYOSEI PY por categoría, línea, tipo de cabello o necesidad."), component: Products });
+export const Route = createFileRoute("/productos/")({ head: () => seo("Productos capilares", "Explorá el catálogo demostrativo de IYOSEI PY por categoría, línea, tipo de cabello o necesidad."), component: Products });
 function Products() {
-  const { categoria } = Route.useSearch();
+  const categoria = (Route.useSearch() as { categoria?: string }).categoria || "";
   const [query,setQuery] = useState(""); const [category,setCategory] = useState(categoria);
   const [line,setLine] = useState(""); const [hair,setHair] = useState(""); const [need,setNeed] = useState("");
   const filtered = products.filter(p => (!category || p.category === category) && (!line || p.line === line) && (!hair || p.hairType.includes(hair)) && (!need || p.needs.includes(need)) && (!query || `${p.name} ${p.category} ${p.line} ${p.description}`.toLowerCase().includes(query.toLowerCase())));
