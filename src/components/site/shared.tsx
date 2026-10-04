@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, MessageCircle, Menu, X, Instagram, Mail } fro
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { whatsappUrl, generalMessage, WHATSAPP_NUMBER } from "@/services/whatsapp";
-import { categories, type Product } from "@/data/catalog";
+import { categories, consultMessage, statusLabel, type Product } from "@/data/catalog";
 
 export const nav = [
   ["Inicio", "/"], ["Productos", "/productos"], ["Categorías", "/categorias"], ["Nosotros", "/nosotros"],
@@ -26,10 +26,21 @@ export function FloatWhatsApp() { return <a href={whatsappUrl()} target="_blank"
 export function SectionHeading({ eyebrow, title, to, action }: { eyebrow: string; title: string; to?: string; action?: string }) {
   return <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></div>{to && <Button asChild variant="link" className="text-link"><Link to={to as "/productos" | "/categorias"}>{action || "Ver todos"}<ArrowUpRight size={16}/></Link></Button>}</div>;
 }
+export function StatusBadge({ status, className = "" }: { status: Product["status"]; className?: string }) {
+  return <span className={`status-badge ${status === "coming_soon" ? "status-soon" : "status-available"} ${className}`}>{statusLabel[status]}</span>;
+}
+export function ProductPhoto({ product, eager = false }: { product: Product; eager?: boolean }) {
+  return product.image
+    ? <img src={product.image} alt={`${product.name} ${product.presentation}`} loading={eager ? "eager" : "lazy"} />
+    : <span className="photo-pending">Foto pendiente</span>;
+}
+export function ConsultButton({ product, className = "", variant = "default" }: { product: Product; className?: string; variant?: "default" | "outline" | "secondary" | "ghost" }) {
+  return <WhatsAppLink variant={variant} className={className} message={consultMessage(product)}>{product.status === "coming_soon" ? "Consultar disponibilidad" : "Consultar por WhatsApp"}</WhatsAppLink>;
+}
 export function ProductCard({ product }: { product: Product }) {
-  return <article className="product-card"><Link to="/productos/$slug" params={{ slug: product.slug }} className="product-image"><img src={product.images[0]} alt={`Imagen ilustrativa de ${product.name}`} loading="lazy" width="1008" height="1200"/><span className="demo-tag">DEMO</span></Link><div className="product-info"><span className="product-kicker">{product.line} / {product.category}</span><Link to="/productos/$slug" params={{ slug: product.slug }}><h3>{product.name}</h3></Link><p>{product.description}</p><span className="product-presentation">{product.presentation}</span><div className="product-actions"><Button asChild variant="link" className="text-link"><Link to="/productos/$slug" params={{ slug: product.slug }}>Ver producto <ArrowRight size={15}/></Link></Button><WhatsAppLink variant="ghost" className="consult-link" message={`Hola IYOSEI PY, quiero consultar por ${product.name}.`}>Consultar</WhatsAppLink></div></div></article>;
+  return <article className="product-card"><Link to="/productos/$slug" params={{ slug: product.slug }} className="product-image"><ProductPhoto product={product}/><StatusBadge status={product.status} className="card-status"/></Link><div className="product-info"><span className="product-kicker">{product.line} / {product.category}</span><Link to="/productos/$slug" params={{ slug: product.slug }}><h3>{product.name}</h3></Link><p>{product.description || "Información en preparación."}</p><span className="product-presentation">{product.presentation}</span><div className="product-actions"><Button asChild variant="link" className="text-link"><Link to="/productos/$slug" params={{ slug: product.slug }}>Ver producto <ArrowRight size={15}/></Link></Button><ConsultButton variant="ghost" className="consult-link" product={product}/></div></div></article>;
 }
 export function ProductGrid({ items }: { items: Product[] }) { return <div className="product-grid">{items.map(p => <ProductCard key={p.id} product={p}/>)}</div>; }
-export function CategoryCard({ category }: { category: typeof categories[number] }) { return <Link to="/productos" search={{ categoria: category.name }} className="category-card"><img src={category.image} alt={`Imagen ilustrativa de ${category.name}`} loading="lazy" width="900" height="1100"/><span className="category-overlay"><span><small>EXPLORAR CATEGORÍA</small><strong>{category.name}</strong><em>{category.description}</em><span className="category-action">Ver productos <ArrowUpRight size={16}/></span></span></span></Link>; }
+export function CategoryCard({ category }: { category: typeof categories[number] }) { return <Link to="/productos" search={{ categoria: category.name }} className="category-card category-card-product">{category.image && <img src={category.image} alt={`Productos de la categoría ${category.name}`} loading="lazy"/>}<span className="category-overlay"><span><small>{category.count} PRODUCTOS</small><strong>{category.name}</strong><em>{category.description}</em><span className="category-action">Ver productos <ArrowUpRight size={16}/></span></span></span></Link>; }
 export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) { return <div className="page-intro container"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{description && <p>{description}</p>}</div>; }
 export function ContactDetails() { return <div className="contact-details"><div><MessageCircle size={18}/><span>WhatsApp <strong>{WHATSAPP_NUMBER || "[AGREGAR NÚMERO]"}</strong></span></div><div><Instagram size={18}/><span>Instagram <strong>[AGREGAR USUARIO]</strong></span></div><div><Mail size={18}/><span>Email <strong>[AGREGAR EMAIL]</strong></span></div></div>; }
