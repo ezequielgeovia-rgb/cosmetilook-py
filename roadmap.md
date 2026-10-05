@@ -2,4 +2,5 @@
 - [x] Catálogo, filtros, búsqueda y fichas individuales.
 - [x] Contacto y distribución con mensajes preparados para WhatsApp.
 - [x] Verificación visual y funcional móvil/escritorio.
-- [ ] Datos reales, número oficial, redes, correo y PDF: pendientes de recibir del cliente.
+- [x] Productos reales del Vademécum 2026 (sin coloración).
+- [ ] Número oficial, redes, correo y PDF: pendientes de recibir del cliente.
