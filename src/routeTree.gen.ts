@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as CategoriasRouteImport } from './routes/categorias'
+import { Route as CombosRouteImport } from './routes/combos'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as DistribuidoresRouteImport } from './routes/distribuidores'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
@@ -34,6 +35,11 @@ const CatalogoRoute = CatalogoRouteImport.update({
 const CategoriasRoute = CategoriasRouteImport.update({
   id: '/categorias',
   path: '/categorias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CombosRoute = CombosRouteImport.update({
+  id: '/combos',
+  path: '/combos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
   '/categorias': typeof CategoriasRoute
+  '/combos': typeof CombosRoute
   '/contacto': typeof ContactoRoute
   '/distribuidores': typeof DistribuidoresRoute
   '/nosotros': typeof NosotrosRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
   '/categorias': typeof CategoriasRoute
+  '/combos': typeof CombosRoute
   '/contacto': typeof ContactoRoute
   '/distribuidores': typeof DistribuidoresRoute
   '/nosotros': typeof NosotrosRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/catalogo': typeof CatalogoRoute
   '/categorias': typeof CategoriasRoute
+  '/combos': typeof CombosRoute
   '/contacto': typeof ContactoRoute
   '/distribuidores': typeof DistribuidoresRoute
   '/nosotros': typeof NosotrosRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
     | '/'
     | '/catalogo'
     | '/categorias'
+    | '/combos'
     | '/contacto'
     | '/distribuidores'
     | '/nosotros'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
     | '/'
     | '/catalogo'
     | '/categorias'
+    | '/combos'
     | '/contacto'
     | '/distribuidores'
     | '/nosotros'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
     | '/'
     | '/catalogo'
     | '/categorias'
+    | '/combos'
     | '/contacto'
     | '/distribuidores'
     | '/nosotros'
@@ -161,6 +173,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CatalogoRoute: typeof CatalogoRoute
   CategoriasRoute: typeof CategoriasRoute
+  CombosRoute: typeof CombosRoute
   ContactoRoute: typeof ContactoRoute
   DistribuidoresRoute: typeof DistribuidoresRoute
   NosotrosRoute: typeof NosotrosRoute
@@ -190,6 +203,13 @@ declare module '@tanstack/react-router' {
       path: '/categorias'
       fullPath: '/categorias'
       preLoaderRoute: typeof CategoriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/combos': {
+      id: '/combos'
+      path: '/combos'
+      fullPath: '/combos'
+      preLoaderRoute: typeof CombosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -269,6 +289,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CatalogoRoute: CatalogoRoute,
   CategoriasRoute: CategoriasRoute,
+  CombosRoute: CombosRoute,
   ContactoRoute: ContactoRoute,
   DistribuidoresRoute: DistribuidoresRoute,
   NosotrosRoute: NosotrosRoute,
