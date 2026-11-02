@@ -117,3 +117,10 @@ export const Field = ({ label, children, hint }: { label: string; children: Reac
 );
 export const inputCls = "h-11 w-full rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring";
 export const areaCls = "min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+export function Card({ title, children }: { title: string; children: React.ReactNode }) {
+  return <section className="space-y-4 rounded-xl border bg-card p-4 shadow-sm sm:p-5"><h2 className="font-semibold">{title}</h2>{children}</section>;
+}
+export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"><input type="checkbox" className="size-5 accent-current" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>;
+}
