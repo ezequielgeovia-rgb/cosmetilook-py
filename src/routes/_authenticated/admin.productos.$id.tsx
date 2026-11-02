@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { adminImage, areaCls, fail, Field, ImagePicker, inputCls, MoveButtons, PageHead, slugify, STATUS_OPTIONS, toNum, uploadImage, useRefresh } from "@/components/admin/kit";
+import { Card, Toggle, adminImage, areaCls, fail, Field, ImagePicker, inputCls, MoveButtons, PageHead, slugify, STATUS_OPTIONS, toNum, uploadImage, useRefresh } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/_authenticated/admin/productos/$id")({ component: ProductEditor });
 
@@ -183,9 +183,3 @@ function ProductEditor() {
   );
 }
 
-export function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="space-y-4 rounded-xl border bg-card p-4 shadow-sm sm:p-5"><h2 className="font-semibold">{title}</h2>{children}</section>;
-}
-export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
-  return <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"><input type="checkbox" className="size-5 accent-current" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>;
-}

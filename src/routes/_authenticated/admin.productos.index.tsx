@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/admin/productos/")({ compo
 
 const FILTERS = [["all", "Todos"], ["available", "Disponibles"], ["coming_soon", "Próximamente"], ["out_of_stock", "Sin stock"], ["hidden", "Ocultos"], ["featured", "Destacados"]] as const;
 
-export const productsAdminQuery = {
+const productsAdminQuery = {
   queryKey: ["admin", "products"],
   queryFn: async () => {
     const { data, error } = await supabase.from("products").select("id,name,slug,status,visible,featured,featured_order,stock,price,compare_at_price,sort_order,image_url,legacy_image,category_id,categories(name)").is("deleted_at", null).order("sort_order").order("name");
