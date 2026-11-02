@@ -26,6 +26,8 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as ProductosIndexRouteImport } from './routes/productos.index'
 import { Route as ProductosSlugRouteImport } from './routes/productos.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminCategoriasRouteImport } from './routes/_authenticated/admin.categorias'
+import { Route as AuthenticatedAdminLineasRouteImport } from './routes/_authenticated/admin.lineas'
 import { Route as AuthenticatedAdminProductosIndexRouteImport } from './routes/_authenticated/admin.productos.index'
 import { Route as AuthenticatedAdminProductosIdRouteImport } from './routes/_authenticated/admin.productos.$id'
 
@@ -113,6 +115,18 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminCategoriasRoute =
+  AuthenticatedAdminCategoriasRouteImport.update({
+    id: '/categorias',
+    path: '/categorias',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminLineasRoute =
+  AuthenticatedAdminLineasRouteImport.update({
+    id: '/lineas',
+    path: '/lineas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminProductosIndexRoute =
   AuthenticatedAdminProductosIndexRouteImport.update({
     id: '/productos/',
@@ -142,6 +156,8 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/productos/$slug': typeof ProductosSlugRoute
   '/productos/': typeof ProductosIndexRoute
+  '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/lineas': typeof AuthenticatedAdminLineasRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/productos/$id': typeof AuthenticatedAdminProductosIdRoute
   '/admin/productos/': typeof AuthenticatedAdminProductosIndexRoute
@@ -160,6 +176,8 @@ export interface FileRoutesByTo {
   '/terminos': typeof TerminosRoute
   '/productos/$slug': typeof ProductosSlugRoute
   '/productos': typeof ProductosIndexRoute
+  '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/lineas': typeof AuthenticatedAdminLineasRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/productos/$id': typeof AuthenticatedAdminProductosIdRoute
   '/admin/productos': typeof AuthenticatedAdminProductosIndexRoute
@@ -182,6 +200,8 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/productos/$slug': typeof ProductosSlugRoute
   '/productos/': typeof ProductosIndexRoute
+  '/_authenticated/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/_authenticated/admin/lineas': typeof AuthenticatedAdminLineasRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/productos/$id': typeof AuthenticatedAdminProductosIdRoute
   '/_authenticated/admin/productos/': typeof AuthenticatedAdminProductosIndexRoute
@@ -204,6 +224,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/productos/$slug'
     | '/productos/'
+    | '/admin/categorias'
+    | '/admin/lineas'
     | '/admin/'
     | '/admin/productos/$id'
     | '/admin/productos/'
@@ -222,6 +244,8 @@ export interface FileRouteTypes {
     | '/terminos'
     | '/productos/$slug'
     | '/productos'
+    | '/admin/categorias'
+    | '/admin/lineas'
     | '/admin'
     | '/admin/productos/$id'
     | '/admin/productos'
@@ -243,6 +267,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/productos/$slug'
     | '/productos/'
+    | '/_authenticated/admin/categorias'
+    | '/_authenticated/admin/lineas'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/productos/$id'
     | '/_authenticated/admin/productos/'
@@ -385,6 +411,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/categorias': {
+      id: '/_authenticated/admin/categorias'
+      path: '/categorias'
+      fullPath: '/admin/categorias'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/lineas': {
+      id: '/_authenticated/admin/lineas'
+      path: '/lineas'
+      fullPath: '/admin/lineas'
+      preLoaderRoute: typeof AuthenticatedAdminLineasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/productos/': {
       id: '/_authenticated/admin/productos/'
       path: '/productos'
@@ -403,12 +443,16 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminCategoriasRoute: typeof AuthenticatedAdminCategoriasRoute
+  AuthenticatedAdminLineasRoute: typeof AuthenticatedAdminLineasRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminProductosIdRoute: typeof AuthenticatedAdminProductosIdRoute
   AuthenticatedAdminProductosIndexRoute: typeof AuthenticatedAdminProductosIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminCategoriasRoute: AuthenticatedAdminCategoriasRoute,
+  AuthenticatedAdminLineasRoute: AuthenticatedAdminLineasRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminProductosIdRoute: AuthenticatedAdminProductosIdRoute,
   AuthenticatedAdminProductosIndexRoute: AuthenticatedAdminProductosIndexRoute,
