@@ -64,7 +64,7 @@ export function TaxonomyManager({ table, title, fk, singular }: { table: "catego
             ) : (
               <div className="flex flex-wrap items-center gap-2">
                 <div className="min-w-0 flex-1"><p className="font-medium">{r.name} {!r.visible && <span className="ml-1 rounded bg-muted px-1.5 text-[11px]">OCULTA</span>}</p><p className="text-xs text-muted-foreground">{r.count} productos{r.description ? ` · ${r.description}` : ""}</p></div>
-                <MoveButtons onUp={async () => { try { await swapOrder(table, r, data[i - 1]); refresh(); } catch (e) { fail(e); } }} onDown={async () => { try { await swapOrder(table, r, data[i + 1]); refresh(); } catch (e) { fail(e); } }} disableUp={i === 0} disableDown={i === data.length - 1} />
+                <MoveButtons onUp={async () => { try { await swapOrder(table, r, data[i - 1]!); refresh(); } catch (e) { fail(e); } }} onDown={async () => { try { await swapOrder(table, r, data[i + 1]!); refresh(); } catch (e) { fail(e); } }} disableUp={i === 0} disableDown={i === data.length - 1} />
                 <Button variant="outline" size="icon" className="size-10" aria-label={r.visible ? "Ocultar" : "Mostrar"} onClick={() => patch(r.id, { visible: !r.visible }, r.visible ? "Oculta" : "Visible")}>{r.visible ? <Eye /> : <EyeOff />}</Button>
                 <Button variant="outline" size="icon" className="size-10" aria-label="Editar" onClick={() => { setEditing(r.id); setDraft({ name: r.name, description: r.description }); }}><Pencil /></Button>
                 <AlertDialog>

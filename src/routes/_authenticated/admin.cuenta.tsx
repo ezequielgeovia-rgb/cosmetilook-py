@@ -3,8 +3,7 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Card, Field, inputCls, PageHead } from "@/components/admin/kit";
-import { useSignOut } from "./admin";
+import { Card, Field, inputCls, PageHead, useSignOut } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/_authenticated/admin/cuenta")({ component: Account });
 
@@ -16,11 +15,11 @@ function Account() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const current = String(fd.get("current")), p1 = String(fd.get("p1")), p2 = String(fd.get("p2"));
-    if (p1 !== p2) return toast.error("Las contraseñas nuevas no coinciden.");
+    if (p1 !== p2) { toast.error("Las contraseñas nuevas no coinciden."); return; }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: p1, current_password: current } as never);
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Contraseña actualizada"); e.currentTarget.reset();
   }
   return (

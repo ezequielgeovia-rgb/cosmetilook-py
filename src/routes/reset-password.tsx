@@ -18,11 +18,11 @@ function Reset() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const p1 = String(fd.get("p1")), p2 = String(fd.get("p2"));
-    if (p1 !== p2) return toast.error("Las contraseñas no coinciden.");
+    if (p1 !== p2) { toast.error("Las contraseñas no coinciden."); return; }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: p1 });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Contraseña actualizada");
     navigate({ to: "/admin" });
   }

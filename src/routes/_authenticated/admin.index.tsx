@@ -40,7 +40,7 @@ function Dashboard() {
       <PageHead title="Dashboard"><Button asChild variant="outline" className="h-11"><a href="/" target="_blank" rel="noopener noreferrer"><ExternalLink /> Ver sitio</a></Button></PageHead>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {cards.map(([label, n, to, f]) => (
-          <Link key={label} to={to} search={f ? { f } : undefined} className="rounded-xl border bg-card p-4 shadow-sm hover:border-primary">
+          <Link key={label} to={to} search={(f ? { f } : {}) as never} className="rounded-xl border bg-card p-4 shadow-sm hover:border-primary">
             <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{label}</p>
             <p className="mt-1 text-3xl font-semibold">{data ? n : "–"}</p>
           </Link>

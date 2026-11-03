@@ -26,7 +26,7 @@ function SettingsPage() {
   const set = (k: string, v: string | null) => setS((x) => ({ ...x, [k]: v }));
   async function save() {
     const { id: _id, updated_at: _u, ...row } = s as S & { id?: unknown; updated_at?: unknown };
-    const clean = { ...row, whatsapp_number: (row.whatsapp_number ?? "").replace(/\D/g, "") };
+    const clean = { ...row, whatsapp_number: (row["whatsapp_number"] ?? "").replace(/\D/g, "") };
     const { error } = await supabase.from("settings").upsert({ id: 1, ...clean } as never);
     if (error) return fail(error);
     toast.success("Configuración guardada"); refresh();
@@ -35,14 +35,14 @@ function SettingsPage() {
     <div className="mx-auto max-w-3xl space-y-5">
       <PageHead title="Configuración" />
       <Card title="Datos de la tienda">{text.map(([k, l]) => <Field key={k} label={l}><input className={inputCls} value={s[k] ?? ""} onChange={(e) => set(k, e.target.value)} /></Field>)}
-        <Field label="Texto de presentación"><textarea className={areaCls} value={s.about_text ?? ""} onChange={(e) => set("about_text", e.target.value)} /></Field>
+        <Field label="Texto de presentación"><textarea className={areaCls} value={s["about_text"] ?? ""} onChange={(e) => set("about_text", e.target.value)} /></Field>
       </Card>
       <Card title="Mensajes de WhatsApp">{messages.map(([k, l]) => <Field key={k} label={l}><textarea className={areaCls} rows={2} value={s[k] ?? ""} onChange={(e) => set(k, e.target.value)} /></Field>)}</Card>
       <Card title="Logo y favicon">
         <p className="text-sm font-medium">Logo (si no cargás uno, se usa el logo de texto actual)</p>
-        <ImagePicker url={s.logo_url ?? null} folder="brand" onChange={(u) => set("logo_url", u)} />
+        <ImagePicker url={s["logo_url"] ?? null} folder="brand" onChange={(u) => set("logo_url", u)} />
         <p className="text-sm font-medium">Favicon (ícono de la pestaña)</p>
-        <ImagePicker url={s.favicon_url ?? null} folder="brand" onChange={(u) => set("favicon_url", u)} />
+        <ImagePicker url={s["favicon_url"] ?? null} folder="brand" onChange={(u) => set("favicon_url", u)} />
       </Card>
       <Button className="h-12 w-full" onClick={save}>Guardar configuración</Button>
     </div>
