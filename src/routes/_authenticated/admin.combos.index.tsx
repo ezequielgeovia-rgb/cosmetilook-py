@@ -20,7 +20,7 @@ function CombosAdmin() {
       <ul className="space-y-3">{data.map((c, i) => (
         <li key={c.id} className={`flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 ${c.visible ? "" : "opacity-70"}`}>
           <div className="min-w-0 flex-1"><p className="font-medium">{c.name}</p><p className="text-xs text-muted-foreground">{c.combo_items.length} productos · {gs(c.combo_price)}{c.visible ? "" : " · OCULTO"}</p></div>
-          <MoveButtons onUp={async () => { try { await swapOrder("combos", c, data[i - 1]); refresh(); } catch (e) { fail(e); } }} onDown={async () => { try { await swapOrder("combos", c, data[i + 1]); refresh(); } catch (e) { fail(e); } }} disableUp={i === 0} disableDown={i === data.length - 1} />
+          <MoveButtons onUp={async () => { try { await swapOrder("combos", c, data[i - 1]!); refresh(); } catch (e) { fail(e); } }} onDown={async () => { try { await swapOrder("combos", c, data[i + 1]!); refresh(); } catch (e) { fail(e); } }} disableUp={i === 0} disableDown={i === data.length - 1} />
           <Button variant="outline" size="icon" className="size-10" aria-label={c.visible ? "Ocultar" : "Mostrar"} onClick={async () => { const { error } = await supabase.from("combos").update({ visible: !c.visible }).eq("id", c.id); if (error) fail(error); refresh(); }}>{c.visible ? <Eye /> : <EyeOff />}</Button>
           <Button asChild variant="secondary" className="h-10"><Link to="/admin/combos/$id" params={{ id: c.id }}><Pencil /> Editar</Link></Button>
         </li>

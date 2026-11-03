@@ -108,7 +108,7 @@ export async function swapOrder(table: "products" | "categories" | "product_line
   if (r1.error || r2.error) throw r1.error || r2.error;
 }
 
-export const Field = ({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) => (
+export const Field = ({ label, children, hint }: { label: string; children: ReactNode; hint?: string | undefined }) => (
   <label className="flex flex-col gap-1.5 text-sm font-medium">
     {label}
     {children}
