@@ -27,7 +27,13 @@ import { Route as ProductosIndexRouteImport } from './routes/productos.index'
 import { Route as ProductosSlugRouteImport } from './routes/productos.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminCategoriasRouteImport } from './routes/_authenticated/admin.categorias'
+import { Route as AuthenticatedAdminConfiguracionRouteImport } from './routes/_authenticated/admin.configuracion'
+import { Route as AuthenticatedAdminConsultasRouteImport } from './routes/_authenticated/admin.consultas'
+import { Route as AuthenticatedAdminCuentaRouteImport } from './routes/_authenticated/admin.cuenta'
 import { Route as AuthenticatedAdminLineasRouteImport } from './routes/_authenticated/admin.lineas'
+import { Route as AuthenticatedAdminOfertasRouteImport } from './routes/_authenticated/admin.ofertas'
+import { Route as AuthenticatedAdminCombosIndexRouteImport } from './routes/_authenticated/admin.combos.index'
+import { Route as AuthenticatedAdminCombosIdRouteImport } from './routes/_authenticated/admin.combos.$id'
 import { Route as AuthenticatedAdminProductosIndexRouteImport } from './routes/_authenticated/admin.productos.index'
 import { Route as AuthenticatedAdminProductosIdRouteImport } from './routes/_authenticated/admin.productos.$id'
 
@@ -121,10 +127,46 @@ const AuthenticatedAdminCategoriasRoute =
     path: '/categorias',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminConfiguracionRoute =
+  AuthenticatedAdminConfiguracionRouteImport.update({
+    id: '/configuracion',
+    path: '/configuracion',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminConsultasRoute =
+  AuthenticatedAdminConsultasRouteImport.update({
+    id: '/consultas',
+    path: '/consultas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCuentaRoute =
+  AuthenticatedAdminCuentaRouteImport.update({
+    id: '/cuenta',
+    path: '/cuenta',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminLineasRoute =
   AuthenticatedAdminLineasRouteImport.update({
     id: '/lineas',
     path: '/lineas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminOfertasRoute =
+  AuthenticatedAdminOfertasRouteImport.update({
+    id: '/ofertas',
+    path: '/ofertas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCombosIndexRoute =
+  AuthenticatedAdminCombosIndexRouteImport.update({
+    id: '/combos/',
+    path: '/combos/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCombosIdRoute =
+  AuthenticatedAdminCombosIdRouteImport.update({
+    id: '/combos/$id',
+    path: '/combos/$id',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminProductosIndexRoute =
@@ -157,9 +199,15 @@ export interface FileRoutesByFullPath {
   '/productos/$slug': typeof ProductosSlugRoute
   '/productos/': typeof ProductosIndexRoute
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/configuracion': typeof AuthenticatedAdminConfiguracionRoute
+  '/admin/consultas': typeof AuthenticatedAdminConsultasRoute
+  '/admin/cuenta': typeof AuthenticatedAdminCuentaRoute
   '/admin/lineas': typeof AuthenticatedAdminLineasRoute
+  '/admin/ofertas': typeof AuthenticatedAdminOfertasRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/combos/$id': typeof AuthenticatedAdminCombosIdRoute
   '/admin/productos/$id': typeof AuthenticatedAdminProductosIdRoute
+  '/admin/combos/': typeof AuthenticatedAdminCombosIndexRoute
   '/admin/productos/': typeof AuthenticatedAdminProductosIndexRoute
 }
 export interface FileRoutesByTo {
@@ -177,9 +225,15 @@ export interface FileRoutesByTo {
   '/productos/$slug': typeof ProductosSlugRoute
   '/productos': typeof ProductosIndexRoute
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/configuracion': typeof AuthenticatedAdminConfiguracionRoute
+  '/admin/consultas': typeof AuthenticatedAdminConsultasRoute
+  '/admin/cuenta': typeof AuthenticatedAdminCuentaRoute
   '/admin/lineas': typeof AuthenticatedAdminLineasRoute
+  '/admin/ofertas': typeof AuthenticatedAdminOfertasRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/combos/$id': typeof AuthenticatedAdminCombosIdRoute
   '/admin/productos/$id': typeof AuthenticatedAdminProductosIdRoute
+  '/admin/combos': typeof AuthenticatedAdminCombosIndexRoute
   '/admin/productos': typeof AuthenticatedAdminProductosIndexRoute
 }
 export interface FileRoutesById {
@@ -201,9 +255,15 @@ export interface FileRoutesById {
   '/productos/$slug': typeof ProductosSlugRoute
   '/productos/': typeof ProductosIndexRoute
   '/_authenticated/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/_authenticated/admin/configuracion': typeof AuthenticatedAdminConfiguracionRoute
+  '/_authenticated/admin/consultas': typeof AuthenticatedAdminConsultasRoute
+  '/_authenticated/admin/cuenta': typeof AuthenticatedAdminCuentaRoute
   '/_authenticated/admin/lineas': typeof AuthenticatedAdminLineasRoute
+  '/_authenticated/admin/ofertas': typeof AuthenticatedAdminOfertasRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/combos/$id': typeof AuthenticatedAdminCombosIdRoute
   '/_authenticated/admin/productos/$id': typeof AuthenticatedAdminProductosIdRoute
+  '/_authenticated/admin/combos/': typeof AuthenticatedAdminCombosIndexRoute
   '/_authenticated/admin/productos/': typeof AuthenticatedAdminProductosIndexRoute
 }
 export interface FileRouteTypes {
@@ -225,9 +285,15 @@ export interface FileRouteTypes {
     | '/productos/$slug'
     | '/productos/'
     | '/admin/categorias'
+    | '/admin/configuracion'
+    | '/admin/consultas'
+    | '/admin/cuenta'
     | '/admin/lineas'
+    | '/admin/ofertas'
     | '/admin/'
+    | '/admin/combos/$id'
     | '/admin/productos/$id'
+    | '/admin/combos/'
     | '/admin/productos/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -245,9 +311,15 @@ export interface FileRouteTypes {
     | '/productos/$slug'
     | '/productos'
     | '/admin/categorias'
+    | '/admin/configuracion'
+    | '/admin/consultas'
+    | '/admin/cuenta'
     | '/admin/lineas'
+    | '/admin/ofertas'
     | '/admin'
+    | '/admin/combos/$id'
     | '/admin/productos/$id'
+    | '/admin/combos'
     | '/admin/productos'
   id:
     | '__root__'
@@ -268,9 +340,15 @@ export interface FileRouteTypes {
     | '/productos/$slug'
     | '/productos/'
     | '/_authenticated/admin/categorias'
+    | '/_authenticated/admin/configuracion'
+    | '/_authenticated/admin/consultas'
+    | '/_authenticated/admin/cuenta'
     | '/_authenticated/admin/lineas'
+    | '/_authenticated/admin/ofertas'
     | '/_authenticated/admin/'
+    | '/_authenticated/admin/combos/$id'
     | '/_authenticated/admin/productos/$id'
+    | '/_authenticated/admin/combos/'
     | '/_authenticated/admin/productos/'
   fileRoutesById: FileRoutesById
 }
@@ -418,11 +496,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminCategoriasRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/configuracion': {
+      id: '/_authenticated/admin/configuracion'
+      path: '/configuracion'
+      fullPath: '/admin/configuracion'
+      preLoaderRoute: typeof AuthenticatedAdminConfiguracionRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/consultas': {
+      id: '/_authenticated/admin/consultas'
+      path: '/consultas'
+      fullPath: '/admin/consultas'
+      preLoaderRoute: typeof AuthenticatedAdminConsultasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/cuenta': {
+      id: '/_authenticated/admin/cuenta'
+      path: '/cuenta'
+      fullPath: '/admin/cuenta'
+      preLoaderRoute: typeof AuthenticatedAdminCuentaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/lineas': {
       id: '/_authenticated/admin/lineas'
       path: '/lineas'
       fullPath: '/admin/lineas'
       preLoaderRoute: typeof AuthenticatedAdminLineasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/ofertas': {
+      id: '/_authenticated/admin/ofertas'
+      path: '/ofertas'
+      fullPath: '/admin/ofertas'
+      preLoaderRoute: typeof AuthenticatedAdminOfertasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/combos/': {
+      id: '/_authenticated/admin/combos/'
+      path: '/combos'
+      fullPath: '/admin/combos/'
+      preLoaderRoute: typeof AuthenticatedAdminCombosIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/combos/$id': {
+      id: '/_authenticated/admin/combos/$id'
+      path: '/combos/$id'
+      fullPath: '/admin/combos/$id'
+      preLoaderRoute: typeof AuthenticatedAdminCombosIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/productos/': {
@@ -444,17 +564,29 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCategoriasRoute: typeof AuthenticatedAdminCategoriasRoute
+  AuthenticatedAdminConfiguracionRoute: typeof AuthenticatedAdminConfiguracionRoute
+  AuthenticatedAdminConsultasRoute: typeof AuthenticatedAdminConsultasRoute
+  AuthenticatedAdminCuentaRoute: typeof AuthenticatedAdminCuentaRoute
   AuthenticatedAdminLineasRoute: typeof AuthenticatedAdminLineasRoute
+  AuthenticatedAdminOfertasRoute: typeof AuthenticatedAdminOfertasRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminCombosIdRoute: typeof AuthenticatedAdminCombosIdRoute
   AuthenticatedAdminProductosIdRoute: typeof AuthenticatedAdminProductosIdRoute
+  AuthenticatedAdminCombosIndexRoute: typeof AuthenticatedAdminCombosIndexRoute
   AuthenticatedAdminProductosIndexRoute: typeof AuthenticatedAdminProductosIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCategoriasRoute: AuthenticatedAdminCategoriasRoute,
+  AuthenticatedAdminConfiguracionRoute: AuthenticatedAdminConfiguracionRoute,
+  AuthenticatedAdminConsultasRoute: AuthenticatedAdminConsultasRoute,
+  AuthenticatedAdminCuentaRoute: AuthenticatedAdminCuentaRoute,
   AuthenticatedAdminLineasRoute: AuthenticatedAdminLineasRoute,
+  AuthenticatedAdminOfertasRoute: AuthenticatedAdminOfertasRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminCombosIdRoute: AuthenticatedAdminCombosIdRoute,
   AuthenticatedAdminProductosIdRoute: AuthenticatedAdminProductosIdRoute,
+  AuthenticatedAdminCombosIndexRoute: AuthenticatedAdminCombosIndexRoute,
   AuthenticatedAdminProductosIndexRoute: AuthenticatedAdminProductosIndexRoute,
 }
 
