@@ -1,5 +1,6 @@
-import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useSignOut } from "@/components/admin/kit";
 import { useState } from "react";
 import { BadgePercent, Boxes, ExternalLink, FolderTree, Inbox, LayoutDashboard, Layers, LogOut, Menu, Package, Settings, UserRound, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -21,17 +22,6 @@ const menu = [
   ["Configuración", "/admin/configuracion", Settings],
   ["Mi cuenta", "/admin/cuenta", UserRound],
 ] as const;
-
-export function useSignOut() {
-  const qc = useQueryClient();
-  const navigate = useNavigate();
-  return async () => {
-    await qc.cancelQueries();
-    qc.clear();
-    await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
-  };
-}
 
 function Nav({ onPick }: { onPick?: () => void }) {
   const signOut = useSignOut();

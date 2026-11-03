@@ -3,8 +3,7 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Card, Field, inputCls, PageHead } from "@/components/admin/kit";
-import { useSignOut } from "./admin";
+import { Card, Field, inputCls, PageHead, useSignOut } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/_authenticated/admin/cuenta")({ component: Account });
 
