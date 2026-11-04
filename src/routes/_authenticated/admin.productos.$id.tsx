@@ -19,7 +19,9 @@ const empty: Form = { name: "", slug: "", brand: "IYOSEI", category_id: "", line
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 
 function ProductEditor() {
-  const { id } = Route.useParams();
+  const { id: paramId } = Route.useParams();
+  const [createdId, setCreatedId] = useState<string | null>(null);
+  const id = createdId ?? paramId;
   const isNew = id === "nuevo";
   const navigate = useNavigate();
   const refresh = useRefresh();
@@ -62,7 +64,8 @@ function ProductEditor() {
     if (res.error) return fail(res.error);
     toast.success(publish ? "Guardado y publicado" : "Guardado");
     refresh();
-    if (isNew) navigate({ to: "/admin/productos/$id", params: { id: res.data.id }, replace: true });
+    setSlugTouched(true);
+    if (isNew) { setCreatedId(res.data.id); navigate({ to: "/admin/productos/$id", params: { id: res.data.id }, replace: true }); }
     else if (publish) set("visible", true);
   }
   async function softDelete() {

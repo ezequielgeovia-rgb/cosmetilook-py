@@ -13,7 +13,9 @@ export const Route = createFileRoute("/_authenticated/admin/combos/$id")({ compo
 type Item = { product_id: string; quantity: number };
 
 function ComboEditor() {
-  const { id } = Route.useParams();
+  const { id: paramId } = Route.useParams();
+  const [createdId, setCreatedId] = useState<string | null>(null);
+  const id = createdId ?? paramId;
   const isNew = id === "nuevo";
   const navigate = useNavigate();
   const refresh = useRefresh();
@@ -47,7 +49,7 @@ function ComboEditor() {
     if (del.error) return fail(del.error);
     if (items.length) { const ins = await supabase.from("combo_items").insert(items.map((i) => ({ ...i, combo_id: comboId }))); if (ins.error) return fail(ins.error); }
     toast.success("Combo guardado"); refresh();
-    if (isNew) navigate({ to: "/admin/combos/$id", params: { id: comboId }, replace: true });
+    if (isNew) { setCreatedId(comboId); navigate({ to: "/admin/combos/$id", params: { id: comboId }, replace: true }); }
   }
   async function remove() {
     const { error } = await supabase.from("combos").update({ deleted_at: new Date().toISOString(), visible: false }).eq("id", id);
