@@ -1,6 +1,7 @@
-- [x] Estructura comercial con páginas y datos demo reutilizables.
-- [x] Catálogo, filtros, búsqueda y fichas individuales.
-- [x] Contacto y distribución con mensajes preparados para WhatsApp.
-- [x] Verificación visual y funcional móvil/escritorio.
+- [x] Estructura comercial, catálogo, filtros, fichas y WhatsApp.
 - [x] Productos reales del Vademécum 2026 (sin coloración).
-- [ ] Número oficial, redes, correo y PDF: pendientes de recibir del cliente.
+- [x] Datos de contacto oficiales.
+- [x] Panel de administración real (/admin) con base de datos, fotos, combos, ofertas y configuración.
+- [ ] Crear la cuenta de administrador (la hace el cliente en /auth).
+- [ ] Precios y catálogo PDF: pendientes del cliente.
+- [ ] Futuro: carrito, checkout y pagos online.
