@@ -55,6 +55,38 @@ export async function uploadImage(file: File, folder: string): Promise<string> {
   return data.signedUrl;
 }
 
+/** Sube un PDF tal cual (sin modificar) al almacenamiento privado. */
+export async function uploadPdf(file: File, folder: string): Promise<string> {
+  if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) throw new Error("El archivo debe ser PDF");
+  if (file.size > 45 * 1024 * 1024) throw new Error("El PDF es muy pesado (máximo 45 MB)");
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.pdf`;
+  const { error } = await supabase.storage.from("media").upload(path, file, { contentType: "application/pdf", upsert: false });
+  if (error) throw error;
+  const { data, error: e2 } = await supabase.storage.from("media").createSignedUrl(path, 60 * 60 * 24 * 365 * 20);
+  if (e2 || !data) throw e2 ?? new Error("No se pudo obtener la dirección del PDF");
+  return data.signedUrl;
+}
+
+export function PdfPicker({ url, onChange, folder }: { url: string | null; onChange: (url: string | null) => void; folder: string }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="flex flex-col gap-2">
+      {url ? <a href={url} target="_blank" rel="noreferrer" className="text-sm font-medium underline">Ver catálogo actual</a> : <p className="text-sm text-muted-foreground">Todavía no hay catálogo cargado.</p>}
+      <input ref={ref} type="file" accept="application/pdf,.pdf" className="hidden" onChange={async (e) => {
+        const f = e.target.files?.[0]; e.target.value = "";
+        if (!f) return;
+        setBusy(true);
+        try { onChange(await uploadPdf(f, folder)); toast.success("PDF subido. Tocá Guardar configuración."); } catch (err) { fail(err); } finally { setBusy(false); }
+      }} />
+      <Button type="button" variant="outline" className="h-11" onClick={() => ref.current?.click()} disabled={busy}>
+        {busy ? <Loader2 className="animate-spin" /> : null} {busy ? "Subiendo…" : url ? "Reemplazar PDF" : "Subir catálogo PDF"}
+      </Button>
+      {url && <Button type="button" variant="ghost" className="h-9 text-destructive" onClick={() => onChange(null)}>Quitar catálogo</Button>}
+    </div>
+  );
+}
+
 export function ImagePicker({ url, onChange, folder, label = "Subir imagen" }: { url: string | null; onChange: (url: string | null) => void; folder: string; label?: string }) {
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);

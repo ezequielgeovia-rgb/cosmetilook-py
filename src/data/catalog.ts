@@ -21,7 +21,7 @@ export const defaultSettings: SiteSettings = {
   product_message: "Hola IYOSEI PY, quiero consultar por el producto [PRODUCTO].",
   soon_message: "Hola IYOSEI PY, quiero consultar cuándo estará disponible el producto [PRODUCTO].",
   combo_message: "Hola IYOSEI PY, quiero consultar por el combo [COMBO].",
-  logo_url: null, favicon_url: null,
+  logo_url: null, favicon_url: null, catalog_pdf_url: null,
 };
 
 type Raw = Awaited<ReturnType<typeof getPublicCatalog>>;

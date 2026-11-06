@@ -1,0 +1,2 @@
+ALTER TABLE public.settings ADD COLUMN IF NOT EXISTS catalog_pdf_url text;
+UPDATE public.settings SET catalog_pdf_url = '/__l5e/assets-v1/dae99ac4-e14b-478b-bd02-7e99be988a10/catalogo-iyosei-py.pdf' WHERE id = 1;
