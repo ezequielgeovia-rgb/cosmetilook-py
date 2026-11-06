@@ -5,7 +5,7 @@
 @theme inline {
   --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--foreground); --color-popover: var(--card); --color-popover-foreground: var(--foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--foreground); --color-destructive: var(--destructive); --color-destructive-foreground: var(--primary-foreground); --color-border: var(--border); --color-input: var(--border); --color-ring: var(--primary); --color-ring-offset-background: var(--background); --font-sans: var(--font-body); --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px;
 }
-:root { --font-body: "DM Sans", sans-serif; --font-display: "Cormorant Garamond", Georgia, serif; --background: oklch(0.986 0.005 93); --foreground: oklch(0.22 0.022 150); --card: oklch(1 0 0); --primary: oklch(0.29 0.04 157); --primary-foreground: oklch(0.98 0.005 95); --secondary: oklch(0.9 0.026 120); --muted: oklch(0.953 0.012 101); --muted-foreground: oklch(0.51 0.02 140); --accent: oklch(0.83 0.042 105); --border: oklch(0.86 0.01 110); --destructive: oklch(0.53 0.18 25); --deep: oklch(0.19 0.025 150); --warm: oklch(0.72 0.058 82); }
+:root { --font-body: "DM Sans", sans-serif; --font-display: "Cormorant Garamond", Georgia, serif; --background: oklch(1 0 0); --foreground: oklch(0.16 0 0); --card: oklch(1 0 0); --primary: oklch(0.52 0.25 350); --primary-foreground: oklch(1 0 0); --secondary: oklch(0.95 0.025 350); --muted: oklch(0.97 0.008 350); --muted-foreground: oklch(0.45 0.015 350); --accent: oklch(0.92 0.06 350); --border: oklch(0.87 0.025 350); --destructive: oklch(0.53 0.18 25); --deep: oklch(0.12 0 0); --warm: oklch(0.72 0.29 350); --neon-magenta: oklch(0.65 0.32 335); --neon-pink: oklch(0.72 0.29 350); --on-dark: oklch(1 0 0); --shadow-neon: 0 5px 24px color-mix(in oklch, var(--neon-magenta) 28%, transparent); --shadow-product: 0 12px 30px color-mix(in oklch, var(--deep) 9%, transparent); --hero-overlay: linear-gradient(90deg, color-mix(in oklch, var(--deep) 95%, transparent), color-mix(in oklch, var(--deep) 72%, transparent) 36%, transparent 80%); --hero-overlay-mobile: linear-gradient(90deg, color-mix(in oklch, var(--deep) 92%, transparent), color-mix(in oklch, var(--deep) 65%, transparent) 60%, color-mix(in oklch, var(--deep) 20%, transparent)); }
 * { box-sizing: border-box; border-color: var(--border); }
 html { scroll-behavior: smooth; } body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-body); } button, input, select, textarea { font: inherit; } a { text-decoration: none; } img { max-width: 100%; display: block; } ::selection { background: var(--accent); color: var(--foreground); }
 .container { width: min(100% - 48px, 1320px); margin-inline: auto; } .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; } h1,h2,h3,p { margin-top: 0; } h1,h2 { font-family: var(--font-display); font-weight: 500; line-height: .98; } h2 { font-size: clamp(40px, 5vw, 72px); } p { line-height: 1.7; }
@@ -46,3 +46,43 @@ html { scroll-behavior: smooth; } body { margin: 0; background: var(--background
 .offer-inline { position: static; display: inline-block; margin-left: .5rem; vertical-align: middle; }
 .combo-items { margin: .5rem 0 0; padding-left: 1rem; font-size: .85rem; list-style: disc; }
 .combo-items a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Identidad magenta: contraste fuerte, fotografías originales y acentos neón. */
+body { letter-spacing: 0; }
+.site-header { background: var(--deep); color: var(--on-dark); border-bottom: 2px solid var(--neon-magenta); }
+.site-header .brand, .desktop-nav a, .menu-toggle { color: var(--on-dark); }
+.brand, .brand small, .eyebrow, .desktop-nav a, .header-cta, .hero h1, .hero-actions a, .text-link, .product-kicker, .status-badge { letter-spacing: 0; }
+.brand-dot, .site-header .mobile-wa { color: var(--neon-pink); }
+.desktop-nav a { transition: color .2s; }
+.desktop-nav a:hover, .desktop-nav a.active { color: var(--neon-pink); opacity: 1; }
+.site-header .menu-toggle:hover { background: var(--primary); }
+.header-cta, .hero-actions a:first-child, .detail-cta, .form-submit { box-shadow: var(--shadow-neon); }
+.hero { background: var(--deep); color: var(--on-dark); }
+.hero-shade { background: var(--hero-overlay); }
+.hero .eyebrow, .hero-index { color: var(--neon-pink); }
+.hero h1 { color: var(--on-dark); }
+.hero-outline { background: color-mix(in oklch, var(--deep) 55%, transparent); border-color: var(--neon-pink); color: var(--on-dark); }
+.hero-outline:hover { background: var(--primary); color: var(--on-dark); }
+.section-heading .eyebrow, .page-intro .eyebrow, .editorial-content .eyebrow { color: var(--primary); }
+.section-heading h2, .page-intro h1, .editorial-content h2 { color: var(--foreground); }
+.category-card { border-bottom: 3px solid var(--neon-magenta); }
+.category-overlay small, .category-action { color: var(--neon-pink); }
+.product-card { border: 1px solid var(--border); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.product-card:hover { border-color: var(--primary); box-shadow: var(--shadow-product); transform: translateY(-3px); }
+.product-actions .consult-link { color: var(--primary); }
+.status-available { color: var(--primary); background: var(--card); }
+.status-soon { color: var(--on-dark); background: var(--deep); }
+.professional-band { background: var(--deep); color: var(--on-dark); border-block: 2px solid var(--neon-magenta); }
+.professional-band .eyebrow { color: var(--neon-pink); }
+.professional-inner a { background: var(--primary); color: var(--on-dark); box-shadow: var(--shadow-neon); }
+.professional-inner a:hover { background: var(--neon-pink); color: var(--deep); }
+.site-footer { border-top: 2px solid var(--neon-magenta); }
+.footer-grid h3, .footer-note > svg { color: var(--neon-pink); }
+.floating-wa { background: var(--primary); box-shadow: var(--shadow-neon); border-color: var(--neon-pink); }
+.floating-wa:hover { background: var(--deep); color: var(--neon-pink); }
+@media(max-width:1050px) {
+  .mobile-nav { background: var(--deep); color: var(--on-dark); }
+  .mobile-nav > a:not(:last-child) { border-color: color-mix(in oklch, var(--on-dark) 20%, transparent); }
+}
+@media(max-width:700px) { .hero-shade { background: var(--hero-overlay-mobile); } }
+@media(hover:none) { .product-card:hover { transform: none; } }

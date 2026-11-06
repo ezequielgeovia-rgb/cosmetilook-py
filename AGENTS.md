@@ -19,3 +19,4 @@
 - Public pages must never show internal codes, EAN or logistics data.
 - Contact/distributor forms open WhatsApp and also save to `inquiries` (shown in admin "Pedidos / consultas"); the table is ready for future orders.
 - Removing products is a soft delete (`deleted_at`), never a hard delete from the UI.
+- Site recoloring belongs in semantic tokens and shared selectors in src/styles.css; preserve catalog data and original photos so visual changes never alter commerce behavior.
