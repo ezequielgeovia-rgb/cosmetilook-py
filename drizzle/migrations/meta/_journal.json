@@ -8,6 +8,13 @@
       "when": 1791333731844,
       "tag": "0000_admin_panel_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793998758432,
+      "tag": "0001_settings_catalog_pdf",
+      "breakpoints": true
     }
   ]
 }

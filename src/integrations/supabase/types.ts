@@ -356,6 +356,7 @@ export type Database = {
         Row: {
           about_text: string
           address: string
+          catalog_pdf_url: string | null
           city: string
           combo_message: string
           company_name: string
@@ -376,6 +377,7 @@ export type Database = {
         Insert: {
           about_text?: string
           address?: string
+          catalog_pdf_url?: string | null
           city?: string
           combo_message?: string
           company_name?: string
@@ -396,6 +398,7 @@ export type Database = {
         Update: {
           about_text?: string
           address?: string
+          catalog_pdf_url?: string | null
           city?: string
           combo_message?: string
           company_name?: string
