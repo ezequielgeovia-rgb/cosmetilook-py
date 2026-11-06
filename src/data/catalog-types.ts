@@ -41,7 +41,7 @@ export type SiteSettings = {
   company_name: string; trade_name: string; whatsapp_number: string; whatsapp_display: string;
   instagram_user: string; email: string; address: string; city: string; department: string; about_text: string;
   general_message: string; product_message: string; soon_message: string; combo_message: string;
-  logo_url: string | null; favicon_url: string | null;
+  logo_url: string | null; favicon_url: string | null; catalog_pdf_url: string | null;
 };
 
 export const statusLabel: Record<ProductStatus, string> = {

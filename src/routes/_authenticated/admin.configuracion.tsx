@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { areaCls, Card, fail, Field, ImagePicker, inputCls, PageHead, useRefresh } from "@/components/admin/kit";
+import { areaCls, Card, fail, Field, ImagePicker, inputCls, PdfPicker, PageHead, useRefresh } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/_authenticated/admin/configuracion")({ component: SettingsPage });
 
@@ -43,6 +43,9 @@ function SettingsPage() {
         <ImagePicker url={s["logo_url"] ?? null} folder="brand" onChange={(u) => set("logo_url", u)} />
         <p className="text-sm font-medium">Favicon (ícono de la pestaña)</p>
         <ImagePicker url={s["favicon_url"] ?? null} folder="brand" onChange={(u) => set("favicon_url", u)} />
+      </Card>
+      <Card title="Catálogo PDF (descarga pública)">
+        <PdfPicker url={s["catalog_pdf_url"] ?? null} folder="catalogo" onChange={(u) => set("catalog_pdf_url", u)} />
       </Card>
       <Button className="h-12 w-full" onClick={save}>Guardar configuración</Button>
     </div>
