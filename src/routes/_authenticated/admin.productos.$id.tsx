@@ -59,6 +59,10 @@ function ProductEditor() {
       stock: f.stock.trim() === "" ? null : Number(f.stock), low_stock_threshold: Number(f.low_stock_threshold || 3), image_url: f.image_url, legacy_image: f.image_url ? f.legacy_image : f.legacy_image,
       featured: f.featured, featured_order: Number(f.featured_order || 0), sort_order: Number(f.sort_order || 0), status: f.status, visible: publish ? true : f.visible,
     };
+    if (isNew && !row.sort_order) {
+      const { data: last } = await supabase.from("products").select("sort_order").is("deleted_at", null).order("sort_order", { ascending: false }).limit(1).maybeSingle();
+      row.sort_order = (last?.sort_order ?? 0) + 1;
+    }
     const res = isNew ? await supabase.from("products").insert(row).select("id").single() : await supabase.from("products").update(row).eq("id", id).select("id").single();
     setBusy(false);
     if (res.error) return fail(res.error);
