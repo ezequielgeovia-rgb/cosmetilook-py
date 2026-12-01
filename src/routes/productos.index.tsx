@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageIntro, ProductGrid } from "@/components/site/shared";
 import { catalogQuery, useCatalog } from "@/data/catalog";
 import { seo } from "@/lib/seo";
-export const Route = createFileRoute("/productos/")({ head: () => seo("Productos capilares", "Explorá el catálogo IYOSEI PY por categoría, línea, tipo de cabello o disponibilidad.", "/productos"), loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery), component: Products });
+export const Route = createFileRoute("/productos/")({ head: () => seo("Productos capilares", "Explorá el catálogo IYOSEI PY por categoría, línea, tipo de cabello o disponibilidad."), loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery), component: Products });
 function Products() {
   const { products, unique, uniqueArray } = useCatalog();
   const categoria = (Route.useSearch() as { categoria?: string }).categoria || "";
