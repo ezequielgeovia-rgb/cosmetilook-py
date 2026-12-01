@@ -21,6 +21,7 @@ import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ProductosRouteImport } from './routes/productos'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ProductosIndexRouteImport } from './routes/productos.index'
@@ -94,6 +95,11 @@ const ProductosRoute = ProductosRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TerminosRoute = TerminosRouteImport.update({
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/privacidad': typeof PrivacidadRoute
   '/productos': typeof ProductosRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/productos/$slug': typeof ProductosSlugRoute
@@ -221,6 +228,7 @@ export interface FileRoutesByTo {
   '/nosotros': typeof NosotrosRoute
   '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/productos/$slug': typeof ProductosSlugRoute
   '/productos': typeof ProductosIndexRoute
@@ -250,6 +258,7 @@ export interface FileRoutesById {
   '/privacidad': typeof PrivacidadRoute
   '/productos': typeof ProductosRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terminos': typeof TerminosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/productos/$slug': typeof ProductosSlugRoute
@@ -280,6 +289,7 @@ export interface FileRouteTypes {
     | '/privacidad'
     | '/productos'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/terminos'
     | '/admin'
     | '/productos/$slug'
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/nosotros'
     | '/privacidad'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/terminos'
     | '/productos/$slug'
     | '/productos'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/privacidad'
     | '/productos'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/terminos'
     | '/_authenticated/admin'
     | '/productos/$slug'
@@ -365,6 +377,7 @@ export interface RootRouteChildren {
   PrivacidadRoute: typeof PrivacidadRoute
   ProductosRoute: typeof ProductosRouteWithChildren
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TerminosRoute: typeof TerminosRoute
 }
 
@@ -452,6 +465,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terminos': {
@@ -631,6 +651,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacidadRoute: PrivacidadRoute,
   ProductosRoute: ProductosRouteWithChildren,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TerminosRoute: TerminosRoute,
 }
 export const routeTree = rootRouteImport

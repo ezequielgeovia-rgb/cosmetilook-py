@@ -14,3 +14,4 @@
 - [ ] Ejecutar controles de seguridad, pruebas y compilación.
 - [ ] Publicar la web y verificar la URL pública.
 - [ ] Subir el código a GitHub o dejar la conexión lista si falta autorización.
+- [ ] Guía Meta Ads (cuenta publicitaria ya lista).
