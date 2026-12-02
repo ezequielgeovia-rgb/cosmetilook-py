@@ -26,6 +26,7 @@ export type Database = {
           updated_at: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -58,6 +59,7 @@ export type Database = {
           product_id: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           combo_id: string
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           updated_at: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           combo_price?: number | null
           created_at?: string
@@ -138,7 +141,7 @@ export type Database = {
         Row: {
           city: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           email: string
           id: string
           kind: string
@@ -148,10 +151,11 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           email?: string
           id?: string
           kind: string
@@ -164,7 +168,7 @@ export type Database = {
         Update: {
           city?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           email?: string
           id?: string
           kind?: string
@@ -184,6 +188,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -219,6 +224,7 @@ export type Database = {
           updated_at: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -273,6 +279,7 @@ export type Database = {
           updated_at: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           active_ingredients?: string[]
           benefits?: string[]
@@ -374,6 +381,7 @@ export type Database = {
           whatsapp_display: string
           whatsapp_number: string
         }
+        ComputedFields: never
         Insert: {
           about_text?: string
           address?: string
@@ -425,6 +433,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -444,8 +453,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
-      claim_first_admin: { Args: never; Returns: boolean }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -453,7 +462,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin"
