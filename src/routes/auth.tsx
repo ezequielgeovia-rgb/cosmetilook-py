@@ -38,12 +38,11 @@ function AuthPage() {
       } else if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/auth` } });
         if (error) throw error;
-        if (data.session) { await supabase.rpc("claim_first_admin"); navigate({ to: "/admin" }); }
+        if (data.session) { navigate({ to: "/admin" }); }
         else setInfo("Te enviamos un email para confirmar tu cuenta. Abrí el enlace y luego iniciá sesión aquí.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        await supabase.rpc("claim_first_admin");
         navigate({ to: "/admin" });
       }
     } catch (err) {

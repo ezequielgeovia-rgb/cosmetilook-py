@@ -44,7 +44,6 @@ function AdminLayout() {
   const { data: isAdmin, isLoading } = useQuery({
     queryKey: ["is-admin"],
     queryFn: async () => {
-      await supabase.rpc("claim_first_admin");
       const { data } = await supabase.rpc("is_admin");
       return !!data;
     },

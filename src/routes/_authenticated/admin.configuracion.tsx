@@ -29,6 +29,11 @@ function SettingsPage() {
     const clean = { ...row, whatsapp_number: (row["whatsapp_number"] ?? "").replace(/\D/g, "") };
     const { error } = await supabase.from("settings").upsert({ id: 1, ...clean } as never);
     if (error) return fail(error);
+    const oldPdf = (data as unknown as S | null)?.["catalog_pdf_url"] ?? null;
+    const oldPath = oldPdf?.match(/\/object\/sign\/media\/([^?]+)/)?.[1];
+    if (oldPdf && oldPdf !== s["catalog_pdf_url"] && oldPath) {
+      await supabase.storage.from("media").remove([decodeURIComponent(oldPath)]);
+    }
     toast.success("Configuración guardada"); refresh();
   }
   return (

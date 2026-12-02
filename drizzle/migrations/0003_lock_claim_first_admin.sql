@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.claim_first_admin() FROM PUBLIC, anon, authenticated;
+COMMENT ON FUNCTION public.claim_first_admin() IS 'DEPRECATED: admin already assigned; no longer callable by app users';
