@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Panel de administración | IYOSEI PY" }, { name: "description", content: "Panel privado de IYOSEI PY." }, { property: "og:title", content: "Panel | IYOSEI PY" }, { property: "og:description", content: "Panel privado." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Panel de administración | Cosmetilook PY" }, { name: "description", content: "Panel privado de Cosmetilook PY." }, { property: "og:title", content: "Panel | Cosmetilook PY" }, { property: "og:description", content: "Panel privado." }, { name: "robots", content: "noindex" }] }),
   component: AdminLayout,
 });
 
@@ -58,13 +58,13 @@ function AdminLayout() {
   return (
     <div className="min-h-screen bg-muted/40 text-foreground">
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-card px-4 lg:hidden">
-        <Link to="/admin" className="font-semibold">IYOSEI PY · Panel</Link>
+        <Link to="/admin" className="font-semibold">Cosmetilook PY · Panel</Link>
         <Button variant="ghost" size="icon" className="size-11" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"}>{open ? <X /> : <Menu />}</Button>
       </header>
       {open && <div className="fixed inset-x-0 top-14 bottom-0 z-20 overflow-y-auto bg-card p-3 lg:hidden"><Nav onPick={() => setOpen(false)} /></div>}
       <div className="mx-auto flex max-w-7xl">
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r bg-card p-4 lg:block">
-          <Link to="/admin" className="mb-4 block px-3 text-lg font-semibold">IYOSEI PY · Panel</Link>
+          <Link to="/admin" className="mb-4 block px-3 text-lg font-semibold">Cosmetilook PY · Panel</Link>
           <Nav />
         </aside>
         <main className="min-w-0 flex-1 p-4 pb-20 sm:p-6"><Outlet /></main>

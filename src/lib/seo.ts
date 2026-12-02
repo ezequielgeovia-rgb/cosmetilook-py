@@ -1,5 +1,5 @@
 export function seo(title: string, description: string) {
-  const full = `${title} | IYOSEI PY`;
+  const full = title.startsWith("Cosmetilook") ? title : `${title} | Cosmetilook PY`;
   return { meta: [
     { title: full }, { name: "description", content: description },
     { property: "og:title", content: full }, { property: "og:description", content: description },

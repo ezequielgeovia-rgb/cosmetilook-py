@@ -14,7 +14,7 @@ export function InquiryForm({ kind }: { kind: "contacto" | "distribuidores" }) {
     const fd = new FormData(e.currentTarget);
     const entries = [...fd.entries()].map(([k, v]) => [k, String(v)] as const);
     const get = (k: string) => (fd.get(k) as string | null)?.trim() ?? "";
-    const text = `Hola IYOSEI PY, quiero hacer una consulta${distributor ? " sobre distribución" : ""}.\n\n${entries.map(([k, v]) => `${k}: ${v}`).join("\n")}`;
+    const text = `Hola Cosmetilook PY, quiero hacer una consulta${distributor ? " sobre distribución" : ""}.\n\n${entries.map(([k, v]) => `${k}: ${v}`).join("\n")}`;
     openWhatsApp(s.whatsapp_number, text);
     // También queda registrada en el panel (Pedidos / Consultas).
     void supabase.from("inquiries").insert({

@@ -8,7 +8,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/productos/$slug")({
   loader: async ({ params, context }) => { const raw = await context.queryClient.ensureQueryData(catalogQuery); const product = buildCatalog(raw).products.find(p => p.slug === params.slug); if (!product) throw notFound(); return { name: product.name, presentation: product.presentation, description: product.description }; },
-  head: ({ loaderData }) => seo(loaderData ? `${loaderData.name} ${loaderData.presentation}` : "Producto no encontrado", loaderData?.description?.slice(0, 155) || "Producto de IYOSEI PY."),
+  head: ({ loaderData }) => seo(loaderData ? `${loaderData.name} ${loaderData.presentation}` : "Producto no encontrado", loaderData?.description?.slice(0, 155) || "Producto de Cosmetilook PY."),
   component: ProductPage,
   notFoundComponent: () => <div className="container missing-page"><h1>Producto no encontrado</h1><Button asChild><Link to="/productos">Volver a productos</Link></Button></div>,
 });

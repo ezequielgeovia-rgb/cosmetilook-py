@@ -19,6 +19,6 @@ describe("reglas del catálogo", () => {
   });
   it("los productos Próximamente usan el mensaje de disponibilidad", () => {
     const { products } = buildCatalog(raw([{ ...base, id: "p1", slug: "a", name: "Shampoo X", category_id: "c1", status: "coming_soon" }]));
-    expect(consultMessage(products[0]!, defaultSettings)).toBe("Hola IYOSEI PY, quiero consultar cuándo estará disponible el producto Shampoo X (230 ml).");
+    expect(consultMessage(products[0]!, defaultSettings)).toBe("Hola Cosmetilook PY, quiero consultar cuándo estará disponible el producto Shampoo X (230 ml).");
   });
 });

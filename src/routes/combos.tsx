@@ -5,7 +5,7 @@ import { catalogQuery, useCatalog } from "@/data/catalog";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/combos")({
-  head: () => seo("Combos de productos capilares", "Combos IYOSEI PY: rutinas completas de cuidado capilar a precio especial."),
+  head: () => seo("Combos de productos capilares", "Combos Cosmetilook PY: rutinas completas de cuidado capilar a precio especial."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
   component: Combos,
 });

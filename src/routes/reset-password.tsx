@@ -7,7 +7,7 @@ import { Field, inputCls } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Nueva contraseña | IYOSEI PY" }, { name: "description", content: "Crear una nueva contraseña para el panel." }, { property: "og:title", content: "Nueva contraseña | IYOSEI PY" }, { property: "og:description", content: "Crear una nueva contraseña." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Nueva contraseña | Cosmetilook PY" }, { name: "description", content: "Crear una nueva contraseña para el panel." }, { property: "og:title", content: "Nueva contraseña | Cosmetilook PY" }, { property: "og:description", content: "Crear una nueva contraseña." }, { name: "robots", content: "noindex" }] }),
   component: Reset,
 });
 

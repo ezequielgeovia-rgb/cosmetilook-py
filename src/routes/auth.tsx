@@ -8,7 +8,7 @@ import { Field, inputCls } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Ingresar al panel | IYOSEI PY" }, { name: "description", content: "Acceso privado al panel de administración de IYOSEI PY." }, { property: "og:title", content: "Ingresar al panel | IYOSEI PY" }, { property: "og:description", content: "Acceso privado al panel de administración." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Ingresar al panel | Cosmetilook PY" }, { name: "description", content: "Acceso privado al panel de administración de Cosmetilook PY." }, { property: "og:title", content: "Ingresar al panel | Cosmetilook PY" }, { property: "og:description", content: "Acceso privado al panel de administración." }, { name: "robots", content: "noindex" }] }),
   component: AuthPage,
 });
 
@@ -52,7 +52,7 @@ function AuthPage() {
     } finally { setBusy(false); }
   }
 
-  const title = mode === "signup" ? "Crear cuenta de administrador" : mode === "forgot" ? "Recuperar contraseña" : "Panel IYOSEI PY";
+  const title = mode === "signup" ? "Crear cuenta de administrador" : mode === "forgot" ? "Recuperar contraseña" : "Panel Cosmetilook PY";
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border bg-card p-6 shadow-sm">

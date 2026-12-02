@@ -15,12 +15,12 @@ export const catalogQuery = queryOptions({
 });
 
 export const defaultSettings: SiteSettings = {
-  company_name: "Distri Look", trade_name: "IYOSEI PY", whatsapp_number: "", whatsapp_display: "", instagram_user: "", email: "",
+  company_name: "Distri Look", trade_name: "Cosmetilook PY", whatsapp_number: "", whatsapp_display: "", instagram_user: "", email: "",
   address: "", city: "", department: "", about_text: "",
-  general_message: "Hola IYOSEI PY, quiero recibir información sobre sus productos.",
-  product_message: "Hola IYOSEI PY, quiero consultar por el producto [PRODUCTO].",
-  soon_message: "Hola IYOSEI PY, quiero consultar cuándo estará disponible el producto [PRODUCTO].",
-  combo_message: "Hola IYOSEI PY, quiero consultar por el combo [COMBO].",
+  general_message: "Hola Cosmetilook PY, quiero recibir información sobre sus productos.",
+  product_message: "Hola Cosmetilook PY, quiero consultar por el producto [PRODUCTO].",
+  soon_message: "Hola Cosmetilook PY, quiero consultar cuándo estará disponible el producto [PRODUCTO].",
+  combo_message: "Hola Cosmetilook PY, quiero consultar por el combo [COMBO].",
   logo_url: null, favicon_url: null, catalog_pdf_url: null,
 };
 
