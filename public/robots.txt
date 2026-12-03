@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://cosmetilook-py.lovable.app/sitemap.xml
+Sitemap: https://cosmetilookpy.lovable.app/sitemap.xml

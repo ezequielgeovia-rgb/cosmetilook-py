@@ -9,8 +9,8 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     seo(
-      "Cosmetilook PY – Productos IYOSEI para el cuidado capilar en Paraguay",
-      "Distribuidor oficial de IYOSEI en Paraguay. Cuidado capilar para clientas y peluquerías, con pedidos por WhatsApp.",
+      "Cosmetilookpy – Productos de belleza y cuidado capilar",
+      "Cosmetilookpy: productos de belleza y cuidado capilar en Paraguay. Vendemos la marca IYOSEI para clientas y peluquerías, con pedidos por WhatsApp.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
   component: Home,
