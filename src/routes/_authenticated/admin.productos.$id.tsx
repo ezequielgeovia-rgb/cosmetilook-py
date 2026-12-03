@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Card, Toggle, adminImage, areaCls, fail, Field, ImagePicker, inputCls, MoveButtons, PageHead, slugify, STATUS_OPTIONS, toNum, uploadImage, useRefresh } from "@/components/admin/kit";
+import { Card, Toggle, adminImage, areaCls, fail, Field, ImagePicker, inputCls, MoveButtons, PageHead, removeMediaByUrl, slugify, STATUS_OPTIONS, toNum, uploadImage, useRefresh } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/_authenticated/admin/productos/$id")({ component: ProductEditor });
 
@@ -66,6 +66,8 @@ function ProductEditor() {
     const res = isNew ? await supabase.from("products").insert(row).select("id").single() : await supabase.from("products").update(row).eq("id", id).select("id").single();
     setBusy(false);
     if (res.error) return fail(res.error);
+    const oldImg = product.data?.image_url;
+    if (!isNew && oldImg && oldImg !== f.image_url) await removeMediaByUrl(oldImg);
     toast.success(publish ? "Guardado y publicado" : "Guardado");
     refresh();
     setSlugTouched(true);
@@ -96,8 +98,10 @@ function ProductEditor() {
     refresh();
   }
   async function removeImg(imgId: string) {
+    const img = gallery.data?.find((g) => g.id === imgId);
     const { error } = await supabase.from("product_images").delete().eq("id", imgId);
-    if (error) return fail(error); refresh();
+    if (error) return fail(error);
+    await removeMediaByUrl(img?.url); refresh();
   }
 
   if (!isNew && product.isLoading) return <p className="text-muted-foreground">Cargando…</p>;

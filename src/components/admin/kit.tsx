@@ -33,6 +33,12 @@ export function fail(e: unknown) {
   toast.error(msg.includes("duplicate") ? "Ya existe un elemento con ese nombre o dirección (slug)." : msg);
 }
 
+/** Borra del almacenamiento el archivo de un enlace firmado viejo, para que deje de servir. */
+export async function removeMediaByUrl(url: string | null | undefined) {
+  const path = url?.match(/\/object\/sign\/media\/([^?]+)/)?.[1];
+  if (path) await supabase.storage.from("media").remove([decodeURIComponent(path)]);
+}
+
 /** Achica la foto (máx. 1600 px, sin deformar) y la guarda en el almacenamiento privado. */
 export async function uploadImage(file: File, folder: string): Promise<string> {
   let blob: Blob = file;

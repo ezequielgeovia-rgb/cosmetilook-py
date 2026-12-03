@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { areaCls, Card, fail, Field, gs, ImagePicker, inputCls, PageHead, slugify, STATUS_OPTIONS, toNum, useRefresh } from "@/components/admin/kit";
+import { areaCls, Card, fail, Field, gs, ImagePicker, inputCls, PageHead, removeMediaByUrl, slugify, STATUS_OPTIONS, toNum, useRefresh } from "@/components/admin/kit";
 
 export const Route = createFileRoute("/_authenticated/admin/combos/$id")({ component: ComboEditor });
 
@@ -45,6 +45,8 @@ function ComboEditor() {
     const res = isNew ? await supabase.from("combos").insert(row).select("id").single() : await supabase.from("combos").update(row).eq("id", id).select("id").single();
     if (res.error) return fail(res.error);
     const comboId = res.data.id;
+    const oldImg = combo.data?.image_url;
+    if (!isNew && oldImg && oldImg !== f.image_url) await removeMediaByUrl(oldImg);
     const del = await supabase.from("combo_items").delete().eq("combo_id", comboId);
     if (del.error) return fail(del.error);
     if (items.length) { const ins = await supabase.from("combo_items").insert(items.map((i) => ({ ...i, combo_id: comboId }))); if (ins.error) return fail(ins.error); }
