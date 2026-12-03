@@ -29,6 +29,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminCategoriasRouteImport } from './routes/_authenticated/admin.categorias'
 import { Route as AuthenticatedAdminConfiguracionRouteImport } from './routes/_authenticated/admin.configuracion'
 import { Route as AuthenticatedAdminConsultasRouteImport } from './routes/_authenticated/admin.consultas'
+import { Route as AuthenticatedAdminContenidoRouteImport } from './routes/_authenticated/admin.contenido'
 import { Route as AuthenticatedAdminCuentaRouteImport } from './routes/_authenticated/admin.cuenta'
 import { Route as AuthenticatedAdminLineasRouteImport } from './routes/_authenticated/admin.lineas'
 import { Route as AuthenticatedAdminOfertasRouteImport } from './routes/_authenticated/admin.ofertas'
@@ -139,6 +140,12 @@ const AuthenticatedAdminConsultasRoute =
     path: '/consultas',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminContenidoRoute =
+  AuthenticatedAdminContenidoRouteImport.update({
+    id: '/contenido',
+    path: '/contenido',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminCuentaRoute =
   AuthenticatedAdminCuentaRouteImport.update({
     id: '/cuenta',
@@ -201,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
   '/admin/configuracion': typeof AuthenticatedAdminConfiguracionRoute
   '/admin/consultas': typeof AuthenticatedAdminConsultasRoute
+  '/admin/contenido': typeof AuthenticatedAdminContenidoRoute
   '/admin/cuenta': typeof AuthenticatedAdminCuentaRoute
   '/admin/lineas': typeof AuthenticatedAdminLineasRoute
   '/admin/ofertas': typeof AuthenticatedAdminOfertasRoute
@@ -227,6 +235,7 @@ export interface FileRoutesByTo {
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
   '/admin/configuracion': typeof AuthenticatedAdminConfiguracionRoute
   '/admin/consultas': typeof AuthenticatedAdminConsultasRoute
+  '/admin/contenido': typeof AuthenticatedAdminContenidoRoute
   '/admin/cuenta': typeof AuthenticatedAdminCuentaRoute
   '/admin/lineas': typeof AuthenticatedAdminLineasRoute
   '/admin/ofertas': typeof AuthenticatedAdminOfertasRoute
@@ -257,6 +266,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
   '/_authenticated/admin/configuracion': typeof AuthenticatedAdminConfiguracionRoute
   '/_authenticated/admin/consultas': typeof AuthenticatedAdminConsultasRoute
+  '/_authenticated/admin/contenido': typeof AuthenticatedAdminContenidoRoute
   '/_authenticated/admin/cuenta': typeof AuthenticatedAdminCuentaRoute
   '/_authenticated/admin/lineas': typeof AuthenticatedAdminLineasRoute
   '/_authenticated/admin/ofertas': typeof AuthenticatedAdminOfertasRoute
@@ -287,6 +297,7 @@ export interface FileRouteTypes {
     | '/admin/categorias'
     | '/admin/configuracion'
     | '/admin/consultas'
+    | '/admin/contenido'
     | '/admin/cuenta'
     | '/admin/lineas'
     | '/admin/ofertas'
@@ -313,6 +324,7 @@ export interface FileRouteTypes {
     | '/admin/categorias'
     | '/admin/configuracion'
     | '/admin/consultas'
+    | '/admin/contenido'
     | '/admin/cuenta'
     | '/admin/lineas'
     | '/admin/ofertas'
@@ -342,6 +354,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/categorias'
     | '/_authenticated/admin/configuracion'
     | '/_authenticated/admin/consultas'
+    | '/_authenticated/admin/contenido'
     | '/_authenticated/admin/cuenta'
     | '/_authenticated/admin/lineas'
     | '/_authenticated/admin/ofertas'
@@ -510,6 +523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminConsultasRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/contenido': {
+      id: '/_authenticated/admin/contenido'
+      path: '/contenido'
+      fullPath: '/admin/contenido'
+      preLoaderRoute: typeof AuthenticatedAdminContenidoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/cuenta': {
       id: '/_authenticated/admin/cuenta'
       path: '/cuenta'
@@ -566,6 +586,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCategoriasRoute: typeof AuthenticatedAdminCategoriasRoute
   AuthenticatedAdminConfiguracionRoute: typeof AuthenticatedAdminConfiguracionRoute
   AuthenticatedAdminConsultasRoute: typeof AuthenticatedAdminConsultasRoute
+  AuthenticatedAdminContenidoRoute: typeof AuthenticatedAdminContenidoRoute
   AuthenticatedAdminCuentaRoute: typeof AuthenticatedAdminCuentaRoute
   AuthenticatedAdminLineasRoute: typeof AuthenticatedAdminLineasRoute
   AuthenticatedAdminOfertasRoute: typeof AuthenticatedAdminOfertasRoute
@@ -580,6 +601,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCategoriasRoute: AuthenticatedAdminCategoriasRoute,
   AuthenticatedAdminConfiguracionRoute: AuthenticatedAdminConfiguracionRoute,
   AuthenticatedAdminConsultasRoute: AuthenticatedAdminConsultasRoute,
+  AuthenticatedAdminContenidoRoute: AuthenticatedAdminContenidoRoute,
   AuthenticatedAdminCuentaRoute: AuthenticatedAdminCuentaRoute,
   AuthenticatedAdminLineasRoute: AuthenticatedAdminLineasRoute,
   AuthenticatedAdminOfertasRoute: AuthenticatedAdminOfertasRoute,
