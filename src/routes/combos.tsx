@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ComboCard, PageIntro } from "@/components/site/shared";
 import { catalogQuery, useCatalog } from "@/data/catalog";
+import { useT } from "@/data/site-content";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/combos")({
@@ -12,5 +13,27 @@ export const Route = createFileRoute("/combos")({
 
 function Combos() {
   const { combos } = useCatalog();
-  return <main><PageIntro title="Combos" description="Productos que se complementan, a un precio especial"/><section className="section container">{combos.length ? <div className="product-grid">{combos.map(c => <ComboCard key={c.id} combo={c}/>)}</div> : <div className="empty-state"><h2>Todavía no hay combos</h2><p>Mientras tanto, mirá todos los productos.</p><Button asChild variant="outline"><Link to="/productos">Ver productos</Link></Button></div>}</section></main>;
+  const t = useT();
+  return (
+    <main>
+      <PageIntro title={t("combos.title")} description={t("combos.description")} />
+      <section className="section container">
+        {combos.length ? (
+          <div className="product-grid">
+            {combos.map((c) => (
+              <ComboCard key={c.id} combo={c} />
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <h2>{t("combos.empty_title")}</h2>
+            <p>{t("combos.empty_text")}</p>
+            <Button asChild variant="outline">
+              <Link to="/productos">Ver productos</Link>
+            </Button>
+          </div>
+        )}
+      </section>
+    </main>
+  );
 }
