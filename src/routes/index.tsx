@@ -9,8 +9,8 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     seo(
-      "Cosmetilookpy – Productos de belleza y cuidado capilar",
-      "Cosmetilookpy: productos de belleza y cuidado capilar en Paraguay. Vendemos la marca IYOSEI para clientas y peluquerías, con pedidos por WhatsApp.",
+      "Cosmetilook PY – Productos IYOSEI para el cuidado capilar en Paraguay",
+      "Distribuidor oficial de IYOSEI en Paraguay. Cuidado capilar para clientas y peluquerías, con pedidos por WhatsApp.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
   component: Home,
@@ -28,6 +28,8 @@ function Home() {
           alt="Mujer de espaldas con el cabello largo, oscuro y brillante"
           width="1600"
           height="1008"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="hero-shade" />
         <div className="container hero-content">
@@ -60,6 +62,21 @@ function Home() {
         <div className="container">
           <SectionHeading title={t("home.featured.title")} to="/productos" action="Ver todo el catálogo" />
           <ProductGrid items={featured.slice(0, 8)} />
+        </div>
+      </section>
+
+      <section className="section container">
+        <div className="steps">
+          <h2>{t("home.steps.title")}</h2>
+          <ol className="steps-list">
+            {[1, 2, 3].map((n) => (
+              <li key={n}>
+                <span className="step-num" aria-hidden="true">{n}</span>
+                <strong>{t(`home.steps.${n}.title`)}</strong>
+                <p>{t(`home.steps.${n}.text`)}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
