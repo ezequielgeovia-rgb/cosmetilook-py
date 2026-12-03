@@ -12,5 +12,5 @@ export const Route = createFileRoute("/combos")({
 
 function Combos() {
   const { combos } = useCatalog();
-  return <main><PageIntro eyebrow="RUTINAS COMPLETAS" title="Combos" description="Productos que se complementan, reunidos en un solo combo."/><section className="section container">{combos.length ? <div className="product-grid">{combos.map(c => <ComboCard key={c.id} combo={c}/>)}</div> : <div className="empty-state"><h2>Pronto vas a encontrar combos acá</h2><p>Mientras tanto, explorá todos nuestros productos.</p><Button asChild variant="outline"><Link to="/productos">Ver productos</Link></Button></div>}</section></main>;
+  return <main><PageIntro title="Combos" description="Productos que se complementan, a un precio especial"/><section className="section container">{combos.length ? <div className="product-grid">{combos.map(c => <ComboCard key={c.id} combo={c}/>)}</div> : <div className="empty-state"><h2>Todavía no hay combos</h2><p>Mientras tanto, mirá todos los productos.</p><Button asChild variant="outline"><Link to="/productos">Ver productos</Link></Button></div>}</section></main>;
 }
