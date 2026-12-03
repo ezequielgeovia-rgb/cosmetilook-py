@@ -79,7 +79,8 @@ export function buildCatalog(raw: Raw) {
   };
   const uniqueArray = (key: "hairType") => [...new Set(products.flatMap((p) => p[key]))];
   const featured = products.filter((p) => p.featured).sort((a, b) => a.featuredOrder - b.featuredOrder);
-  return { products, combos, categories, settings, unique, uniqueArray, featured };
+  const content: Record<string, string> = raw.content ?? {};
+  return { products, combos, categories, settings, unique, uniqueArray, featured, content };
 }
 
 export function useCatalog() {
