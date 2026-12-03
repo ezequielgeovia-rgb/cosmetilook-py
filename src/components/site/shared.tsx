@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { whatsappUrl, instagramUrl } from "@/services/whatsapp";
 import { consultMessage, comboMessage, statusLabel, formatGs, useSettings, type Product, type Combo } from "@/data/catalog";
+import { useT } from "@/data/site-content";
 type CategoryInfo = { name: string; description: string; image: string; count: number };
 
 export const nav = [
@@ -12,8 +13,9 @@ export const nav = [
 ] as const;
 export function Brand({ light = false }: { light?: boolean }) {
   const s = useSettings();
+  const t = useT();
   if (s.logo_url) return <Link to="/" className={`brand ${light ? "brand-light" : ""}`} aria-label="Cosmetilook PY, ir a inicio"><img src={s.logo_url} alt={s.trade_name || "Cosmetilook PY"} style={{ maxHeight: 44, width: "auto", objectFit: "contain" }}/></Link>;
-  return <Link to="/" className={`brand ${light ? "brand-light" : ""}`} aria-label="Cosmetilook PY, ir a inicio"><span>Cosmetilook<span className="brand-dot"> PY</span></span><small>Distribuidor oficial Iyosei</small></Link>;
+  return <Link to="/" className={`brand ${light ? "brand-light" : ""}`} aria-label="Cosmetilook PY, ir a inicio"><span>Cosmetilook<span className="brand-dot"> PY</span></span><small>{t("header.tagline")}</small></Link>;
 }
 export function WhatsAppLink({ message, children, className = "", variant = "default" }: { message?: string; children: React.ReactNode; className?: string; variant?: "default" | "outline" | "secondary" | "ghost" }) {
   const s = useSettings();
@@ -26,7 +28,8 @@ export function Header() {
 }
 export function Footer() {
   const s = useSettings();
-  return <footer className="site-footer"><div className="container footer-grid"><div><Brand light/><p className="footer-blurb">Cuidado capilar para clientas y peluquerías</p></div><div><h3>Explorar</h3>{nav.slice(1, 5).map(([label,to]) => <Link key={to} to={to}>{label}</Link>)}</div><div><h3>Contacto</h3>{nav.slice(5).map(([label,to]) => <Link key={to} to={to}>{label}</Link>)}<a href={whatsappUrl(s.whatsapp_number, s.general_message)} target="_blank" rel="noopener noreferrer">WhatsApp {s.whatsapp_display}</a><a href={instagramUrl(s.instagram_user)} target="_blank" rel="noopener noreferrer">Instagram @{s.instagram_user}</a><a href={`mailto:${s.email}`}>Email {s.email}</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Cosmetilook PY. Todos los derechos reservados.</span><div><Link to="/privacidad">Política de privacidad</Link><Link to="/terminos">Términos y condiciones</Link></div></div></footer>;
+  const t = useT();
+  return <footer className="site-footer"><div className="container footer-grid"><div><Brand light/><p className="footer-blurb">{t("footer.blurb")}</p></div><div><h3>Explorar</h3>{nav.slice(1, 5).map(([label,to]) => <Link key={to} to={to}>{label}</Link>)}</div><div><h3>Contacto</h3>{nav.slice(5).map(([label,to]) => <Link key={to} to={to}>{label}</Link>)}<a href={whatsappUrl(s.whatsapp_number, s.general_message)} target="_blank" rel="noopener noreferrer">WhatsApp {s.whatsapp_display}</a><a href={instagramUrl(s.instagram_user)} target="_blank" rel="noopener noreferrer">Instagram @{s.instagram_user}</a><a href={`mailto:${s.email}`}>Email {s.email}</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Cosmetilook PY. Todos los derechos reservados.</span><div><Link to="/privacidad">Política de privacidad</Link><Link to="/terminos">Términos y condiciones</Link></div></div></footer>;
 }
 export function FloatWhatsApp() { const s = useSettings(); return <a href={whatsappUrl(s.whatsapp_number, s.general_message)} target="_blank" rel="noopener noreferrer" className="floating-wa" aria-label="Abrir WhatsApp" title="Consultar por WhatsApp"><MessageCircle size={26}/></a>; }
 export function SectionHeading({ eyebrow, title, to, action }: { eyebrow?: string; title: string; to?: string; action?: string }) {
