@@ -1,0 +1,152 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useRef, useState } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { toast } from "sonner";
+import { ImagePlus, Loader2, RotateCcw } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { areaCls, fail, inputCls, PageHead, uploadImage, useRefresh } from "@/components/admin/kit";
+import { CONTENT_DEFAULTS, CONTENT_GROUPS, type ContentField } from "@/data/site-content";
+
+export const Route = createFileRoute("/_authenticated/admin/contenido")({ component: ContentPage });
+
+// La tabla site_content no está en los tipos generados todavía; se usa un cliente sin tipos.
+const db = supabase as unknown as SupabaseClient;
+
+const SETUP_SQL = `CREATE TABLE IF NOT EXISTS public.site_content (
+  key text PRIMARY KEY,
+  value text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.site_content ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.site_content TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.site_content TO authenticated;
+GRANT ALL ON public.site_content TO service_role;
+DROP POLICY IF EXISTS "public site content" ON public.site_content;
+CREATE POLICY "public site content" ON public.site_content FOR SELECT TO anon, authenticated USING (true);
+DROP POLICY IF EXISTS "admin insert site_content" ON public.site_content;
+CREATE POLICY "admin insert site_content" ON public.site_content FOR INSERT TO authenticated WITH CHECK (public.is_admin());
+DROP POLICY IF EXISTS "admin update site_content" ON public.site_content;
+CREATE POLICY "admin update site_content" ON public.site_content FOR UPDATE TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin());
+DROP POLICY IF EXISTS "admin delete site_content" ON public.site_content;
+CREATE POLICY "admin delete site_content" ON public.site_content FOR DELETE TO authenticated USING (public.is_admin());`;
+
+const isMissingTable = (e: unknown) => {
+  const m = e && typeof e === "object" ? (e as { message?: string; code?: string }) : {};
+  return m.code === "42P01" || m.code === "PGRST205" || /site_content/.test(m.message ?? "");
+};
+
+function ContentPage() {
+  const refresh = useRefresh();
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+  const { data, error, isLoading } = useQuery({
+    queryKey: ["admin", "site-content"],
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await db.from("site_content").select("key,value");
+      if (error) throw error;
+      return Object.fromEntries(((data ?? []) as { key: string; value: string }[]).map((r) => [r.key, r.value])) as Record<string, string>;
+    },
+  });
+
+  if (isLoading) return <p className="text-muted-foreground">Cargando…</p>;
+  if (error) return isMissingTable(error) ? <Setup /> : <p className="text-destructive">No se pudo cargar: {(error as Error).message}</p>;
+
+  const saved = data ?? {};
+  const valueOf = (f: ContentField) => draft[f.key] ?? saved[f.key] ?? f.default;
+  const changed = Object.keys(draft).filter((k) => draft[k] !== (saved[k] ?? CONTENT_DEFAULTS[k]));
+  const set = (k: string, v: string) => setDraft((d) => ({ ...d, [k]: v }));
+
+  async function save() {
+    setSaving(true);
+    try {
+      const upserts: { key: string; value: string; updated_at: string }[] = [];
+      const removals: string[] = [];
+      for (const k of changed) {
+        const v = draft[k] ?? "";
+        if (!v.trim() || v === CONTENT_DEFAULTS[k]) { if (k in saved) removals.push(k); } // vuelve al original
+        else upserts.push({ key: k, value: v, updated_at: new Date().toISOString() });
+      }
+      if (upserts.length) { const { error } = await db.from("site_content").upsert(upserts, { onConflict: "key" }); if (error) throw error; }
+      if (removals.length) { const { error } = await db.from("site_content").delete().in("key", removals); if (error) throw error; }
+      setDraft({});
+      refresh();
+      toast.success("Cambios guardados. Ya se ven en la web.");
+    } catch (e) { fail(e); } finally { setSaving(false); }
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-4">
+      <PageHead title="Textos y fotos" />
+      <p className="text-sm text-muted-foreground">Cambia los textos y las fotos de la web desde acá. Lo que no toques queda como está. Con “Restaurar” volvés al original.</p>
+      {CONTENT_GROUPS.map((g, i) => (
+        <details key={g.id} open={i === 0} className="rounded-xl border bg-card">
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-base font-semibold">
+            <span>{g.title}{g.fields.some((f) => changed.includes(f.key)) && <span className="ml-2 text-xs font-normal text-primary">• sin guardar</span>}</span>
+          </summary>
+          <div className="space-y-5 border-t p-4">
+            {g.hint && <p className="text-sm text-muted-foreground">{g.hint}</p>}
+            {g.fields.map((f) => {
+              const v = valueOf(f);
+              const edited = v !== f.default;
+              return (
+                <div key={f.key} className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-sm font-medium" htmlFor={f.key}>{f.label}</label>
+                    {edited && <Button type="button" variant="ghost" className="h-9 gap-1 px-2 text-xs" onClick={() => set(f.key, f.default)}><RotateCcw size={14} /> Restaurar</Button>}
+                  </div>
+                  {f.type === "image" ? <ImageField value={v} onChange={(u) => set(f.key, u)} />
+                    : f.type === "textarea" ? <textarea id={f.key} className={areaCls} rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
+                    : <input id={f.key} className={inputCls} value={v} onChange={(e) => set(f.key, e.target.value)} />}
+                </div>
+              );
+            })}
+          </div>
+        </details>
+      ))}
+      <div className="sticky bottom-3 z-10">
+        <Button className="h-12 w-full shadow-lg" onClick={save} disabled={!changed.length || saving}>
+          {saving ? <Loader2 className="animate-spin" /> : null}
+          {changed.length ? `Guardar ${changed.length} ${changed.length === 1 ? "cambio" : "cambios"}` : "Sin cambios para guardar"}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function ImageField({ value, onChange }: { value: string; onChange: (url: string) => void }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="size-28 overflow-hidden rounded-lg border bg-muted"><img src={value} alt="" className="size-full object-cover" /></div>
+      <div className="flex flex-col gap-2">
+        <input ref={ref} type="file" accept="image/*" className="hidden" onChange={async (e) => {
+          const f = e.target.files?.[0]; e.target.value = "";
+          if (!f) return;
+          setBusy(true);
+          try { onChange(await uploadImage(f, "site")); toast.success("Foto subida. Tocá Guardar para publicarla."); } catch (err) { fail(err); } finally { setBusy(false); }
+        }} />
+        <Button type="button" variant="outline" className="h-11" onClick={() => ref.current?.click()} disabled={busy}>
+          {busy ? <Loader2 className="animate-spin" /> : <ImagePlus />} Cambiar foto
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function Setup() {
+  return (
+    <div className="mx-auto max-w-3xl space-y-4">
+      <PageHead title="Textos y fotos" />
+      <div className="space-y-3 rounded-xl border bg-card p-4">
+        <h2 className="text-lg font-semibold">Falta un paso único de configuración</h2>
+        <p className="text-sm text-muted-foreground">Para guardar los textos hace falta crear una tabla en la base de datos. Se hace una sola vez: copiá el código de abajo, pegalo en el chat de Lovable y escribí “ejecutá esta migración SQL tal cual”. Después recargá esta página.</p>
+        <pre className="max-h-64 overflow-auto rounded-lg bg-muted p-3 text-xs">{SETUP_SQL}</pre>
+        <Button className="h-11" onClick={() => { void navigator.clipboard.writeText(SETUP_SQL); toast.success("Código copiado"); }}>Copiar código</Button>
+      </div>
+    </div>
+  );
+}

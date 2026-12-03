@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useSignOut } from "@/components/admin/kit";
 import { useState } from "react";
-import { BadgePercent, Boxes, ExternalLink, FolderTree, Inbox, LayoutDashboard, Layers, LogOut, Menu, Package, Settings, UserRound, X } from "lucide-react";
+import { BadgePercent, Boxes, ExternalLink, FolderTree, Inbox, LayoutDashboard, Layers, LogOut, Menu, Package, Settings, Type, UserRound, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
@@ -19,6 +19,7 @@ const menu = [
   ["Combos", "/admin/combos", Boxes],
   ["Ofertas", "/admin/ofertas", BadgePercent],
   ["Pedidos / consultas", "/admin/consultas", Inbox],
+  ["Textos y fotos", "/admin/contenido", Type],
   ["Configuración", "/admin/configuracion", Settings],
   ["Mi cuenta", "/admin/cuenta", UserRound],
 ] as const;
