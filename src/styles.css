@@ -478,14 +478,14 @@ p { text-wrap: pretty; }
 
 /* Feedback al presionar: todo lo que se toca responde (Emil: scale 0.97, 160ms) */
 .header-cta, .detail-cta, .form-submit, .large-wa, .mobile-nav-cta, .hero-actions a, .btn-ink,
-.professional-inner a, .consult-link, .floating-wa, .menu-toggle, .mobile-wa, .category-card, .product-card {
+.professional-inner a, .consult-link, .floating-wa, .menu-toggle, .mobile-wa, .category-card, .product-card, .add-btn, .qty-stepper button, .cart-button, .cart-send, .cart-bar, .buy-bar-wa {
   transition-property: background-color, border-color, color, transform;
   transition-duration: var(--dur-fast);
   transition-timing-function: var(--ease);
 }
 .header-cta:active, .detail-cta:active, .form-submit:active, .large-wa:active, .mobile-nav-cta:active,
 .hero-actions a:active, .btn-ink:active, .professional-inner a:active, .consult-link:active,
-.floating-wa:active, .menu-toggle:active, .mobile-wa:active { transform: scale(0.97); }
+.floating-wa:active, .menu-toggle:active, .mobile-wa:active, .add-btn:active, .qty-stepper button:active, .cart-button:active, .cart-send:active, .buy-bar-wa:active { transform: scale(0.97); }
 .category-card:active { transform: scale(0.99); }
 
 /* ───────────────────────── Cómo pedir (es una secuencia real, por eso va numerada) ───────────────────────── */
@@ -524,7 +524,7 @@ p { text-wrap: pretty; }
   .steps-list { grid-template-columns: 1fr; gap: 24px; }
   .steps-list p { max-width: none; }
   .product-detail { padding-bottom: 112px; }
-  .product-detail-content > .detail-cta { display: none; }
+  .product-detail-content > .detail-actions { display: none; }
   .mobile-buy-bar {
     position: fixed; inset: auto 0 0 0; z-index: 60;
     display: flex; align-items: center; gap: 16px;
@@ -535,6 +535,7 @@ p { text-wrap: pretty; }
   .mobile-buy-bar .price-row strong { font-size: 18px; }
   .mobile-buy-bar .price-row s, .mobile-buy-bar .price-save { font-size: 12px; }
   .mobile-buy-bar .detail-cta { flex: 1; width: auto; align-self: auto; height: 48px; padding-inline: 12px; }
+  .mobile-buy-bar .add-btn, .mobile-buy-bar .qty-stepper { flex: 1; height: 48px; }
   body:has(.mobile-buy-bar) .floating-wa { display: none; }
 }
 
@@ -544,6 +545,83 @@ p { text-wrap: pretty; }
   .page-intro { padding-block: 32px 24px; }
   .page-intro p { font-size: 16px; }
   .catalog-section { padding-top: 24px; }
+}
+
+/* ───────────────────────── Pedido (canasta) ───────────────────────── */
+.add-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 44px; padding-inline: 16px; border: 0; cursor: pointer;
+  background: var(--foreground); color: var(--background);
+  border-radius: var(--radius-control); font-size: 14px; font-weight: 500;
+}
+.qty-stepper {
+  display: flex; align-items: center; width: 100%; height: 44px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-control);
+  background: var(--card); color: var(--foreground);
+}
+.qty-stepper button { flex: none; display: grid; place-items: center; width: 44px; height: 100%; border: 0; background: transparent; color: inherit; cursor: pointer; border-radius: var(--radius-control); }
+.qty-stepper output { flex: 1; text-align: center; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.qty-stepper.is-compact { width: 120px; height: 36px; }
+.qty-stepper.is-compact button { width: 36px; }
+
+/* En la tarjeta, la consulta por WhatsApp pasa a ser la acción secundaria */
+.product-actions { gap: 4px; }
+.consult-link { height: 40px; border-color: transparent; color: var(--text-2); }
+.consult-link.is-primary { height: 44px; border-color: var(--border-strong); color: var(--foreground); }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+.detail-actions .add-btn, .detail-actions .qty-stepper { width: auto; min-width: 220px; height: 52px; font-size: 15px; }
+.detail-actions .consult-link.is-primary, .detail-actions .detail-cta { width: auto; height: 52px; padding-inline: 20px; font-size: 15px; }
+.buy-bar-wa { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); }
+
+/* Icono del pedido en el encabezado */
+.cart-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--foreground); border-radius: var(--radius-control); cursor: pointer; }
+.cart-count { position: absolute; top: 3px; right: 1px; min-width: 18px; height: 18px; padding-inline: 5px; display: grid; place-items: center; border-radius: 9px; background: var(--foreground); color: var(--background); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; animation: pop var(--dur-base) var(--ease); }
+@keyframes pop { from { transform: scale(0.6); } to { transform: scale(1); } }
+
+/* Barra fija "Ver pedido" */
+.cart-bar {
+  position: fixed; left: 50%; bottom: 16px; z-index: 55; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(420px, calc(100% - 32px)); height: 56px; padding-inline: 20px; border: 0; cursor: pointer;
+  background: var(--foreground); color: var(--background); border-radius: var(--radius-card);
+  font-size: 15px; font-weight: 500; animation: bar-in var(--dur-base) var(--ease);
+}
+.cart-bar > span { display: inline-flex; align-items: center; gap: 10px; }
+.cart-bar strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+@keyframes bar-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+body:has(.cart-bar) .floating-wa { display: none; }
+body:has(.mobile-buy-bar) .cart-bar { display: none; }
+body:has(.cart-sheet) .floating-wa { display: none; }
+body:has(.cart-bar) .site-footer { padding-bottom: 88px; }
+
+/* Panel lateral */
+.cart-sheet { display: flex; flex-direction: column; width: min(100vw, 440px); max-width: none; padding: 0; gap: 0; background: var(--background); border-left: 1px solid var(--border); animation-duration: var(--dur-slow); animation-timing-function: var(--ease); transition-duration: var(--dur-slow); transition-timing-function: var(--ease); }
+.cart-head { padding: 24px 56px 16px 24px; text-align: left; }
+.cart-head h2 { font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1.1; color: var(--foreground); }
+.cart-head p { margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.cart-list { flex: 1; overflow-y: auto; margin: 0; padding: 0 24px; list-style: none; border-top: 1px solid var(--border); }
+.cart-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--border); }
+.cart-thumb { display: block; width: 72px; height: 72px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-control); overflow: hidden; }
+.cart-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 6px; mix-blend-mode: multiply; }
+.cart-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cart-name { font-size: 15px; font-weight: 500; line-height: 1.3; }
+.cart-meta { font-size: 13px; color: var(--muted-foreground); }
+.cart-price { margin-top: 4px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cart-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.cart-remove, .cart-clear { border: 0; background: none; padding: 0 4px; min-height: 36px; cursor: pointer; font-size: 13px; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 3px; }
+.cart-empty { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding: 24px; border-top: 1px solid var(--border); color: var(--text-2); }
+.cart-foot { padding: 20px 24px calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--card); }
+.cart-total { display: flex; align-items: baseline; justify-content: space-between; }
+.cart-total span { font-size: 14px; color: var(--text-2); }
+.cart-total strong { font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cart-note { margin: 8px 0 16px; font-size: 13px; color: var(--muted-foreground); }
+.cart-send { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-foreground); font-size: 15px; font-weight: 500; }
+.cart-clear { display: block; margin: 12px auto 0; }
+
+@media (max-width: 700px) {
+  .cart-bar { bottom: 12px; }
+  .cart-head { padding-inline: 20px 56px; }
+  .cart-list, .cart-foot { padding-inline: 20px; }
 }
 
 /* ───────────────────────── Hover: solo con puntero (no en pantallas táctiles) ───────────────────────── */
@@ -556,7 +634,8 @@ p { text-wrap: pretty; }
   .category-card:hover { border-color: var(--border-strong); }
   .category-card:hover .category-action { text-decoration: underline; text-underline-offset: 4px; }
   .product-card:hover { border-color: var(--border-strong); }
-  .consult-link:hover { background: var(--background); border-color: var(--primary); color: var(--foreground); }
+  .consult-link:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+  .consult-link.is-primary:hover { background: var(--background); border-color: var(--primary); text-decoration: none; }
   .filters select:hover, .inquiry-form input:hover, .inquiry-form textarea:hover { border-color: var(--border-strong); }
   .gallery-thumbs button:hover { border-color: var(--border-strong); }
   .back-link:hover { color: var(--foreground); }
@@ -565,4 +644,12 @@ p { text-wrap: pretty; }
   .footer-bottom a:hover { color: var(--foreground); text-decoration: underline; }
   .floating-wa:hover { background: var(--primary-hover); }
   .menu-toggle:hover { background: var(--accent); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .add-btn:hover { background: color-mix(in oklch, var(--foreground) 82%, var(--background)); }
+  .qty-stepper button:hover, .cart-button:hover { background: var(--accent); }
+  .cart-send:hover, .buy-bar-wa:hover { background: var(--primary-hover); }
+  .cart-remove:hover, .cart-clear:hover { color: var(--foreground); }
+  .cart-bar:hover { background: color-mix(in oklch, var(--foreground) 88%, var(--background)); }
 }
