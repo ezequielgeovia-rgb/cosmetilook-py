@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Header, Footer, FloatWhatsApp } from "@/components/site/shared";
+import { CartBar, CartProvider, CartSheet } from "@/components/site/cart";
 import { Toaster } from "@/components/ui/sonner";
 import { catalogQuery } from "@/data/catalog";
 import { supabase } from "@/integrations/supabase/client";
@@ -127,10 +128,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Header />
-      <Outlet />
-      <Footer />
-      <FloatWhatsApp />
+      <CartProvider>
+        <Header />
+        <Outlet />
+        <Footer />
+        <FloatWhatsApp />
+        <CartBar />
+        <CartSheet />
+      </CartProvider>
     </QueryClientProvider>
   );
 }

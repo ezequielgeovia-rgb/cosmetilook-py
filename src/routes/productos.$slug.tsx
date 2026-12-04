@@ -1,8 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { MessageCircle } from "lucide-react";
 import { ConsultButton, Price, ProductGrid, ProductPhoto, SectionHeading, StatusBadge } from "@/components/site/shared";
-import { buildCatalog, catalogQuery, useCatalog } from "@/data/catalog";
+import { AddToCart } from "@/components/site/cart";
+import { buildCatalog, catalogQuery, consultMessage, useCatalog, useSettings } from "@/data/catalog";
+import { whatsappUrl } from "@/services/whatsapp";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/productos/$slug")({
@@ -20,7 +23,9 @@ function List({ items }: { items: string[] }) { return <ul>{items.map(b => <li k
 function ProductPage() {
   const { slug } = Route.useParams();
   const { products } = useCatalog();
+  const settings = useSettings();
   const product = products.find(p => p.slug === slug)!;
+  const available = product.status === "available";
   const photos = [product.image, ...product.gallery].filter(Boolean) as string[];
   const [active, setActive] = useState(0);
   const current = photos[active] ?? null;
@@ -49,11 +54,19 @@ function ProductPage() {
         <Price product={product} large/>
         {product.description && <p className="detail-description">{product.description}</p>}
         <div className="detail-meta"><div><span>Presentación</span><p>{product.presentation || "Pendiente"}</p></div><div><span>Tipo de cabello / necesidad</span><p>{product.hairType.length ? product.hairType.join(", ") : "—"}</p></div></div>
-        <ConsultButton className="detail-cta" product={product}/>
+        <div className="detail-actions">
+          <AddToCart product={product}/>
+          <ConsultButton variant={available ? "outline" : "default"} className={available ? "consult-link is-primary" : "detail-cta"} product={product}/>
+        </div>
         {sections.length > 0 && <div className="detail-sections">{sections.map((s, i) => <Section key={s.title} title={s.title} open={i === 0}>{s.body}</Section>)}</div>}
       </div>
     </div>
     {related.length > 0 && <section className="section section-soft"><div className="container"><SectionHeading title="Productos relacionados"/><ProductGrid items={related}/></div></section>}
-    <div className="mobile-buy-bar"><Price product={product}/><ConsultButton className="detail-cta" product={product}/></div>
+    <div className="mobile-buy-bar">
+      <Price product={product}/>
+      {available
+        ? <><AddToCart product={product}/><a className="buy-bar-wa" href={whatsappUrl(settings.whatsapp_number, consultMessage(product, settings))} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><MessageCircle size={22}/></a></>
+        : <ConsultButton className="detail-cta" product={product}/>}
+    </div>
   </main>;
 }
