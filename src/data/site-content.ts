@@ -120,6 +120,15 @@ export const CONTENT_GROUPS: ContentGroup[] = [
     ],
   },
   {
+    id: "pedido",
+    title: "Pedido por WhatsApp",
+    hint: "Texto del mensaje que se arma cuando una clienta envía su pedido. Entre las dos frases va la lista de productos y el total.",
+    fields: [
+      text("order.intro", "Primera frase del mensaje", "Hola Cosmetilook PY, quiero hacer este pedido:"),
+      text("order.outro", "Última frase del mensaje", "¿Me confirman disponibilidad y la entrega?"),
+    ],
+  },
+  {
     id: "contacto",
     title: "Página Contacto",
     hint: "Los datos de contacto se editan en Configuración.",
