@@ -97,7 +97,7 @@ function ContentPage() {
                     <label className="text-sm font-medium" htmlFor={f.key}>{f.label}</label>
                     {edited && <Button type="button" variant="ghost" className="h-9 gap-1 px-2 text-xs" onClick={() => set(f.key, f.default)}><RotateCcw size={14} /> Restaurar</Button>}
                   </div>
-                  {f.type === "image" ? <ImageField value={v} onChange={(u) => set(f.key, u)} />
+                  {f.type === "image" ? <ImageField value={v} cover={f.cover} onChange={(u) => set(f.key, u)} />
                     : f.type === "textarea" ? <textarea id={f.key} className={areaCls} rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
                     : <input id={f.key} className={inputCls} value={v} onChange={(e) => set(f.key, e.target.value)} />}
                 </div>
@@ -116,21 +116,21 @@ function ContentPage() {
   );
 }
 
-function ImageField({ value, onChange }: { value: string; onChange: (url: string) => void }) {
+function ImageField({ value, onChange, cover }: { value: string; onChange: (url: string) => void; cover?: [number, number] | undefined }) {
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="size-28 overflow-hidden rounded-lg border bg-muted"><img src={value} alt="" className="size-full object-cover" /></div>
+      <div className={`${cover ? "h-24 w-44" : "size-28"} overflow-hidden rounded-lg border bg-muted`}>{value ? <img src={value} alt="" className="size-full object-cover" /> : <span className="grid size-full place-items-center px-2 text-center text-xs text-muted-foreground">Sin foto</span>}</div>
       <div className="flex flex-col gap-2">
         <input ref={ref} type="file" accept="image/*" className="hidden" onChange={async (e) => {
           const f = e.target.files?.[0]; e.target.value = "";
           if (!f) return;
           setBusy(true);
-          try { onChange(await uploadImage(f, "site")); toast.success("Foto subida. Tocá Guardar para publicarla."); } catch (err) { fail(err); } finally { setBusy(false); }
+          try { onChange(await uploadImage(f, "site", cover ? { cover } : undefined)); toast.success("Foto subida. Tocá Guardar para publicarla."); } catch (err) { fail(err); } finally { setBusy(false); }
         }} />
         <Button type="button" variant="outline" className="h-11" onClick={() => ref.current?.click()} disabled={busy}>
-          {busy ? <Loader2 className="animate-spin" /> : <ImagePlus />} Cambiar foto
+          {busy ? <Loader2 className="animate-spin" /> : <ImagePlus />} {value ? "Cambiar foto" : "Subir foto"}
         </Button>
       </div>
     </div>
