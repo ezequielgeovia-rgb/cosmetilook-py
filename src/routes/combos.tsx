@@ -3,11 +3,11 @@ import { Button } from "@/components/ui/button";
 import { ComboCard, PageIntro } from "@/components/site/shared";
 import { catalogQuery, useCatalog } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/combos")({
-  head: () => seo("Combos de productos capilares", "Combos Cosmetilook PY: rutinas completas de cuidado capilar a precio especial."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "combos"),
   component: Combos,
 });
 

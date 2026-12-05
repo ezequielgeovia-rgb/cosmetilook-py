@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { PageIntro } from "@/components/site/shared";
 import { catalogQuery } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/nosotros")({
-  head: () => seo("Nosotros", "Conocé Cosmetilook PY, distribuidor oficial de IYOSEI en Paraguay."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "about"),
   component: About,
 });
 

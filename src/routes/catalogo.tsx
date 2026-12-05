@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { PageIntro, WhatsAppLink } from "@/components/site/shared";
 import { catalogQuery, useSettings } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/catalogo")({
-  head: () => seo("Catálogo", "Conocé el catálogo de cuidado capilar de Cosmetilook PY."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "catalog"),
   component: CatalogPage,
 });
 

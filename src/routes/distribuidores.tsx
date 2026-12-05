@@ -3,11 +3,11 @@ import { InquiryForm } from "@/components/site/forms";
 import { PageIntro } from "@/components/site/shared";
 import { catalogQuery } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/distribuidores")({
-  head: () => seo("Distribuidores", "Precios para peluquerías y revendedores de productos IYOSEI en Paraguay."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "dist"),
   component: Distributors,
 });
 

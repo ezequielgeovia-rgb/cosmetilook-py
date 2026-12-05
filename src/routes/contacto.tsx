@@ -3,11 +3,11 @@ import { InquiryForm } from "@/components/site/forms";
 import { ContactDetails, PageIntro } from "@/components/site/shared";
 import { catalogQuery } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/contacto")({
-  head: () => seo("Contacto", "Contactá a Cosmetilook PY en Paraguay para consultas sobre cuidado capilar."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "contact"),
   component: Contact,
 });
 
