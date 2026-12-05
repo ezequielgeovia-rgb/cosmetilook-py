@@ -12,6 +12,12 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+/** Última palabra del titular en rosa: un solo gesto de color que sirve para cualquier texto que escribas en el panel. */
+function Headline({ text }: { text: string }) {
+  const i = text.trimEnd().lastIndexOf(" ");
+  return i < 1 ? <>{text}</> : <>{text.slice(0, i)} <em>{text.slice(i + 1)}</em></>;
+}
+
 function Home() {
   const { categories, featured } = useCatalog();
   const t = useT();
@@ -30,7 +36,7 @@ function Home() {
         <div className="hero-shade" />
         <div className="container hero-content">
           <div className="hero-copy">
-            <h1>{t("home.hero.title")}</h1>
+            <h1><Headline text={t("home.hero.title")} /></h1>
             <p className="hero-lead">{t("home.hero.lead")}</p>
             <div className="hero-actions">
               <Button asChild size="lg">
