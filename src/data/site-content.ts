@@ -9,12 +9,12 @@ import { useCatalog } from "@/data/catalog";
  * `site_content` (ver drizzle/migrations/0004_site_content.sql).
  */
 export type FieldType = "text" | "textarea" | "image";
-export type ContentField = { key: string; label: string; type: FieldType; default: string };
+export type ContentField = { key: string; label: string; type: FieldType; default: string; cover?: [number, number] | undefined };
 export type ContentGroup = { id: string; title: string; hint: string; fields: ContentField[] };
 
 const text = (key: string, label: string, def: string): ContentField => ({ key, label, type: "text", default: def });
 const long = (key: string, label: string, def: string): ContentField => ({ key, label, type: "textarea", default: def });
-const image = (key: string, label: string, def: string): ContentField => ({ key, label, type: "image", default: def });
+const image = (key: string, label: string, def: string, cover?: [number, number]): ContentField => ({ key, label, type: "image", default: def, ...(cover ? { cover } : {}) });
 
 export const CONTENT_GROUPS: ContentGroup[] = [
   {
@@ -59,6 +59,30 @@ export const CONTENT_GROUPS: ContentGroup[] = [
     fields: [
       text("header.tagline", "Línea bajo el nombre (si no hay logo)", "Productos IYOSEI"),
       text("footer.blurb", "Frase del pie de página", "Cuidado capilar para clientas y peluquerías"),
+    ],
+  },
+  {
+    id: "compartir",
+    title: "Vista previa al compartir y en Google",
+    hint: "Es lo que se ve cuando compartís el enlace por WhatsApp o redes, y lo que muestra Google. Título: hasta 60 letras. Descripción: hasta 155. WhatsApp guarda la vista previa unos días; para verla al instante, agregá ?v=2 al final del enlace al compartirlo.",
+    fields: [
+      image("seo.image", "Foto al compartir el enlace (se recorta al centro, en horizontal)", "", [1200, 630]),
+      text("seo.home.title", "Inicio · título", "Cosmetilook PY – Productos IYOSEI para el cuidado capilar en Paraguay"),
+      long("seo.home.description", "Inicio · descripción", "Distribuidor oficial de IYOSEI en Paraguay. Cuidado capilar para clientas y peluquerías, con pedidos por WhatsApp."),
+      text("seo.products.title", "Productos · título", "Productos capilares | Cosmetilook PY"),
+      long("seo.products.description", "Productos · descripción", "Explorá el catálogo Cosmetilook PY por categoría, línea, tipo de cabello o disponibilidad."),
+      text("seo.categories.title", "Categorías · título", "Categorías de cuidado capilar | Cosmetilook PY"),
+      long("seo.categories.description", "Categorías · descripción", "Explorá las categorías de productos capilares en Cosmetilook PY."),
+      text("seo.combos.title", "Combos · título", "Combos de productos capilares | Cosmetilook PY"),
+      long("seo.combos.description", "Combos · descripción", "Combos Cosmetilook PY: rutinas completas de cuidado capilar a precio especial."),
+      text("seo.catalog.title", "Catálogo · título", "Catálogo | Cosmetilook PY"),
+      long("seo.catalog.description", "Catálogo · descripción", "Conocé el catálogo de cuidado capilar de Cosmetilook PY."),
+      text("seo.about.title", "Nosotros · título", "Nosotros | Cosmetilook PY"),
+      long("seo.about.description", "Nosotros · descripción", "Conocé Cosmetilook PY, distribuidor oficial de IYOSEI en Paraguay."),
+      text("seo.dist.title", "Distribuidores · título", "Distribuidores | Cosmetilook PY"),
+      long("seo.dist.description", "Distribuidores · descripción", "Precios para peluquerías y revendedores de productos IYOSEI en Paraguay."),
+      text("seo.contact.title", "Contacto · título", "Contacto | Cosmetilook PY"),
+      long("seo.contact.description", "Contacto · descripción", "Contactá a Cosmetilook PY en Paraguay para consultas sobre cuidado capilar."),
     ],
   },
   {
