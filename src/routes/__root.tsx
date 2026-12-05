@@ -129,8 +129,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CartProvider>
+        <a className="skip-link" href="#contenido">Saltar al contenido</a>
         <Header />
-        <Outlet />
+        <div id="contenido" tabIndex={-1}>
+          <Outlet />
+        </div>
         <Footer />
         <FloatWhatsApp />
         <CartBar />

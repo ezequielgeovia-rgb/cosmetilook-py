@@ -34,7 +34,6 @@ function Home() {
         <div className="hero-shade" />
         <div className="container hero-content">
           <div className="hero-copy">
-            <span className="eyebrow">{t("home.hero.eyebrow")}</span>
             <h1>{t("home.hero.title")}</h1>
             <p className="hero-lead">{t("home.hero.lead")}</p>
             <div className="hero-actions">
