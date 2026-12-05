@@ -23,9 +23,8 @@ export const CONTENT_GROUPS: ContentGroup[] = [
     hint: "Lo primero que se ve al entrar a la web.",
     fields: [
       image("home.hero.image", "Foto de portada", hero),
-      text("home.hero.eyebrow", "Línea pequeña sobre el título", "Distribuidor oficial de IYOSEI en Paraguay"),
-      text("home.hero.title", "Título principal", "Cuidado capilar profesional, directo del distribuidor"),
-      long("home.hero.lead", "Texto debajo del título", "Shampoos, tratamientos y styling de IYOSEI para clientas y peluquerías. Pedí por WhatsApp y recibí en el día desde Villa Elisa a zonas cercanas."),
+      text("home.hero.title", "Título principal", "Cuidado capilar IYOSEI, directo del distribuidor oficial"),
+      long("home.hero.lead", "Texto debajo del título", "Shampoos, tratamientos y styling para clientas y peluquerías en Paraguay. Pedí por WhatsApp y recibí en el día desde Villa Elisa a zonas cercanas."),
       text("home.hero.cta_products", "Botón negro", "Ver productos"),
       text("home.hero.cta_whatsapp", "Botón de WhatsApp", "Consultar por WhatsApp"),
     ],
