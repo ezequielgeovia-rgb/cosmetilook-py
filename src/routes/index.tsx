@@ -4,15 +4,11 @@ import { Button } from "@/components/ui/button";
 import { CategoryCard, ProductGrid, SectionHeading, WhatsAppLink } from "@/components/site/shared";
 import { catalogQuery, useCatalog } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    seo(
-      "Cosmetilook PY – Productos IYOSEI para el cuidado capilar en Paraguay",
-      "Distribuidor oficial de IYOSEI en Paraguay. Cuidado capilar para clientas y peluquerías, con pedidos por WhatsApp.",
-    ),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "home"),
   component: Home,
 });
 

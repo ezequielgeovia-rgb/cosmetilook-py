@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { PageIntro, ProductGrid } from "@/components/site/shared";
 import { catalogQuery, useCatalog } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/productos/")({
-  head: () => seo("Productos capilares", "Explorá el catálogo Cosmetilook PY por categoría, línea, tipo de cabello o disponibilidad."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "products"),
   component: Products,
 });
 

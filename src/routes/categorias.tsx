@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CategoryCard, PageIntro } from "@/components/site/shared";
 import { catalogQuery, useCatalog } from "@/data/catalog";
 import { useT } from "@/data/site-content";
-import { seo } from "@/lib/seo";
+import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/categorias")({
-  head: () => seo("Categorías de cuidado capilar", "Explorá las categorías de productos capilares en Cosmetilook PY."),
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
+  head: ({ loaderData }) => seoPage(loaderData?.content, "categories"),
   component: Categories,
 });
 

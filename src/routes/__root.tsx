@@ -78,6 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "google-site-verification", content: "FVUv2Nne5TalSpbdJgzq7U7UrcRJdZJHLRcbtWoClME" },
+      ...(loaderData?.content?.["seo.image"] ? [{ property: "og:image", content: loaderData.content["seo.image"] }, { name: "twitter:image", content: loaderData.content["seo.image"] }] : []),
     ],
     links: [
       {
