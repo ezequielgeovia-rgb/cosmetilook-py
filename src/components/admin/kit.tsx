@@ -40,18 +40,32 @@ export async function removeMediaByUrl(url: string | null | undefined) {
 }
 
 /** Achica la foto (máx. 1600 px, sin deformar) y la guarda en el almacenamiento privado. */
-export async function uploadImage(file: File, folder: string): Promise<string> {
+export async function uploadImage(file: File, folder: string, opts?: { cover?: [number, number] }): Promise<string> {
   let blob: Blob = file;
   let ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
   if (file.type.startsWith("image/") && !file.type.includes("svg") && !file.type.includes("icon")) {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
     const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bmp.width * scale);
-    canvas.height = Math.round(bmp.height * scale);
-    canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("No se pudo procesar la imagen"))), "image/webp", 0.85));
-    ext = "webp";
+    const ctx = canvas.getContext("2d")!;
+    const toBlob = (type: string, q: number) => new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("No se pudo procesar la imagen"))), type, q));
+    if (opts?.cover) {
+      // Foto para compartir (WhatsApp, redes): JPEG recortado al centro, liviano para que siempre se muestre.
+      const [w, h] = opts.cover;
+      canvas.width = w; canvas.height = h;
+      const s = Math.max(w / bmp.width, h / bmp.height);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(bmp, (w - bmp.width * s) / 2, (h - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
+      blob = await toBlob("image/jpeg", 0.82);
+      for (const q of [0.7, 0.6, 0.5]) { if (blob.size <= 300 * 1024) break; blob = await toBlob("image/jpeg", q); }
+      ext = "jpg";
+    } else {
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      blob = await toBlob("image/webp", 0.85);
+      ext = "webp";
+    }
   }
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const { error } = await supabase.storage.from("media").upload(path, blob, { contentType: blob.type || file.type, upsert: false });
