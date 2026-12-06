@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { toast } from "sonner";
 import { ImagePlus, Loader2, RotateCcw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { areaCls, fail, inputCls, PageHead, uploadImage, useRefresh } from "@/components/admin/kit";
+import { BODY_FONTS, HEADING_FONTS, googleFontsHref } from "@/data/fonts";
 import { CONTENT_DEFAULTS, CONTENT_GROUPS, type ContentField } from "@/data/site-content";
 
 export const Route = createFileRoute("/_authenticated/admin/contenido")({ component: ContentPage });
@@ -97,7 +98,8 @@ function ContentPage() {
                     <label className="text-sm font-medium" htmlFor={f.key}>{f.label}</label>
                     {edited && <Button type="button" variant="ghost" className="h-9 gap-1 px-2 text-xs" onClick={() => set(f.key, f.default)}><RotateCcw size={14} /> Restaurar</Button>}
                   </div>
-                  {f.type === "image" ? <ImageField value={v} cover={f.cover} onChange={(u) => set(f.key, u)} />
+                  {f.type === "choice" ? <ChoiceField id={f.key} value={v} options={f.options ?? []} onChange={(u) => set(f.key, u)} />
+                    : f.type === "image" ? <ImageField value={v} cover={f.cover} onChange={(u) => set(f.key, u)} />
                     : f.type === "textarea" ? <textarea id={f.key} className={areaCls} rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
                     : <input id={f.key} className={inputCls} value={v} onChange={(e) => set(f.key, e.target.value)} />}
                 </div>
@@ -112,6 +114,27 @@ function ContentPage() {
           {changed.length ? `Guardar ${changed.length} ${changed.length === 1 ? "cambio" : "cambios"}` : "Sin cambios para guardar"}
         </Button>
       </div>
+    </div>
+  );
+}
+
+/** Lista desplegable; en las tipografías muestra cómo se ve la letra elegida antes de guardar. */
+function ChoiceField({ id, value, options, onChange }: { id: string; value: string; options: { value: string; label: string }[]; onChange: (v: string) => void }) {
+  const font = id.startsWith("font.") ? [...HEADING_FONTS, ...BODY_FONTS].find((f) => f.family === value) : undefined;
+  useEffect(() => {
+    if (!font) return;
+    const linkId = `gf-${font.family.replace(/\s+/g, "-")}`;
+    if (document.getElementById(linkId)) return;
+    const link = document.createElement("link");
+    link.id = linkId; link.rel = "stylesheet"; link.href = googleFontsHref([font]);
+    document.head.appendChild(link);
+  }, [font]);
+  return (
+    <div className="space-y-2">
+      <select id={id} className={inputCls} value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+      {font && <p className="rounded-lg border bg-muted px-4 py-3 text-2xl" style={{ fontFamily: font.stack }}>Cuidado capilar profesional</p>}
     </div>
   );
 }
