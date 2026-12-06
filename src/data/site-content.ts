@@ -2,18 +2,21 @@ import hero from "@/assets/hero-hair.jpg";
 import detail from "@/assets/hair-detail.jpg";
 import still from "@/assets/product-still.jpg";
 import { useCatalog } from "@/data/catalog";
+import { BODY_FONTS, DEFAULT_BODY, DEFAULT_HEADING, HEADING_FONTS } from "@/data/fonts";
 
 /**
  * Textos y fotos del sitio que se pueden editar desde /admin → "Textos y fotos".
  * `default` es lo que se ve si nadie lo cambió. Lo editado se guarda en la tabla
  * `site_content` (ver drizzle/migrations/0004_site_content.sql).
  */
-export type FieldType = "text" | "textarea" | "image";
-export type ContentField = { key: string; label: string; type: FieldType; default: string; cover?: [number, number] | undefined };
+export type FieldType = "text" | "textarea" | "image" | "choice";
+export type ChoiceOption = { value: string; label: string };
+export type ContentField = { key: string; label: string; type: FieldType; default: string; cover?: [number, number] | undefined; options?: ChoiceOption[] | undefined };
 export type ContentGroup = { id: string; title: string; hint: string; fields: ContentField[] };
 
 const text = (key: string, label: string, def: string): ContentField => ({ key, label, type: "text", default: def });
 const long = (key: string, label: string, def: string): ContentField => ({ key, label, type: "textarea", default: def });
+const choice = (key: string, label: string, def: string, options: ChoiceOption[]): ContentField => ({ key, label, type: "choice", default: def, options });
 const image = (key: string, label: string, def: string, cover?: [number, number]): ContentField => ({ key, label, type: "image", default: def, ...(cover ? { cover } : {}) });
 
 export const CONTENT_GROUPS: ContentGroup[] = [
@@ -22,11 +25,31 @@ export const CONTENT_GROUPS: ContentGroup[] = [
     title: "Inicio · Portada",
     hint: "Lo primero que se ve al entrar a la web.",
     fields: [
-      image("home.hero.image", "Foto de portada", hero),
+      image("home.hero.image", "Foto de portada (queda de fondo, detrás del título)", hero),
+      choice("home.hero.shade", "Cuánta foto se ve junto al texto (el texto siempre se lee bien)", "media", [
+        { value: "suave", label: "Suave: se ve más la foto" },
+        { value: "media", label: "Media (recomendada)" },
+        { value: "fuerte", label: "Fuerte: se ve menos la foto" },
+      ]),
+      choice("home.hero.focus_x", "Foto: qué parte mostrar (horizontal)", "derecha", [
+        { value: "izquierda", label: "Izquierda" }, { value: "centro", label: "Centro" }, { value: "derecha", label: "Derecha" },
+      ]),
+      choice("home.hero.focus_y", "Foto: qué parte mostrar (vertical)", "centro", [
+        { value: "arriba", label: "Arriba" }, { value: "centro", label: "Centro" }, { value: "abajo", label: "Abajo" },
+      ]),
       text("home.hero.title", "Título principal", "Cuidado capilar IYOSEI, directo del distribuidor oficial"),
       long("home.hero.lead", "Texto debajo del título", "Shampoos, tratamientos y styling para clientas y peluquerías en Paraguay. Pedí por WhatsApp y recibí en el día desde Villa Elisa a zonas cercanas."),
       text("home.hero.cta_products", "Botón negro", "Ver productos"),
       text("home.hero.cta_whatsapp", "Botón de WhatsApp", "Consultar por WhatsApp"),
+    ],
+  },
+  {
+    id: "tipografias",
+    title: "Tipografías de la web",
+    hint: "Cambian en todas las páginas. Si algo no te convence, elegí otra o volvé a la original con “Restaurar”.",
+    fields: [
+      choice("font.heading", "Letra de los títulos", DEFAULT_HEADING, HEADING_FONTS.map((f) => ({ value: f.family, label: f.label }))),
+      choice("font.body", "Letra de los textos", DEFAULT_BODY, BODY_FONTS.map((f) => ({ value: f.family, label: f.label }))),
     ],
   },
   {
