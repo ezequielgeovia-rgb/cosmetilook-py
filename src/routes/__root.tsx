@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import { Header, Footer, FloatWhatsApp } from "@/components/site/shared";
 import { CartBar, CartProvider, CartSheet } from "@/components/site/cart";
 import { Toaster } from "@/components/ui/sonner";
+import { fontVariablesCss, googleFontsHref, resolveFonts } from "@/data/fonts";
 import { catalogQuery } from "@/data/catalog";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -71,7 +72,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
-  head: ({ loaderData }) => ({
+  head: ({ loaderData }) => {
+    const fonts = resolveFonts(loaderData?.content);
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -87,10 +90,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=DM+Sans:wght@400;500;600&display=swap" },
+      { rel: "stylesheet", href: googleFontsHref([fonts.heading, fonts.body]) },
       loaderData?.settings?.favicon_url ? { rel: "icon", href: loaderData.settings.favicon_url } : { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
-  }),
+    styles: [{ children: fontVariablesCss(fonts) }],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

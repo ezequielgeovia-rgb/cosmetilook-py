@@ -5,6 +5,13 @@ import { CategoryCard, ProductGrid, SectionHeading, WhatsAppLink } from "@/compo
 import { catalogQuery, useCatalog } from "@/data/catalog";
 import { useT } from "@/data/site-content";
 import { seoPage } from "@/lib/seo";
+import type { CSSProperties } from "react";
+
+// Opciones de la portada que se eligen en /admin → Textos y fotos
+const FADE_X: Record<string, string> = { suave: "240px", media: "520px", fuerte: "900px" }; // computadora: hasta dónde se extiende el color
+const CLEAR_Y: Record<string, string> = { suave: "200px", media: "140px", fuerte: "60px" }; // celular: cuánta foto queda libre abajo
+const FOCUS_X: Record<string, string> = { izquierda: "20%", centro: "50%", derecha: "80%" };
+const FOCUS_Y: Record<string, string> = { arriba: "10%", centro: "40%", abajo: "90%" };
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
@@ -23,7 +30,10 @@ function Home() {
   const t = useT();
   return (
     <main>
-      <section className="hero">
+      <section
+        className="hero"
+        style={{ "--fade-x": FADE_X[t("home.hero.shade")], "--clear-y": CLEAR_Y[t("home.hero.shade")], "--fx": FOCUS_X[t("home.hero.focus_x")], "--fy": FOCUS_Y[t("home.hero.focus_y")] } as CSSProperties}
+      >
         <img
           className="hero-image"
           src={t("home.hero.image")}
