@@ -24,6 +24,19 @@ describe("tipografías editables", () => {
     expect(href.match(/family=/g)).toHaveLength(2);
     expect(href).toContain("display=swap");
   });
+  it("cada tipografía es válida: nombre único, pedido bien formado y etiqueta con su nombre", () => {
+    for (const list of [HEADING_FONTS, BODY_FONTS]) {
+      expect(new Set(list.map((f) => f.family)).size).toBe(list.length);
+      for (const f of list) {
+        expect(f.gf, f.family).toMatch(/^[A-Za-z0-9+]+(:(ital,)?(opsz,)?wght@[\d.;,]+)?$/);
+        expect(f.gf.startsWith(f.family.replace(/ /g, "+")), f.family).toBe(true);
+        expect(f.label.startsWith(f.family), f.family).toBe(true);
+        expect(f.group.length).toBeGreaterThan(0);
+      }
+    }
+    expect(HEADING_FONTS.length).toBeGreaterThanOrEqual(25);
+    expect(BODY_FONTS.length).toBeGreaterThanOrEqual(15);
+  });
   it("el panel ofrece exactamente las fuentes disponibles y sus defaults son válidos", () => {
     const tip = CONTENT_GROUPS.find((g) => g.id === "tipografias")!;
     for (const f of tip.fields) expect(f.options!.map((o) => o.value)).toContain(CONTENT_DEFAULTS[f.key]);
