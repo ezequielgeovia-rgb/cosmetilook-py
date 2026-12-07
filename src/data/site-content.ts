@@ -3,20 +3,22 @@ import detail from "@/assets/hair-detail.jpg";
 import still from "@/assets/product-still.jpg";
 import { useCatalog } from "@/data/catalog";
 import { BODY_FONTS, DEFAULT_BODY, DEFAULT_HEADING, HEADING_FONTS } from "@/data/fonts";
+import { DEFAULT_ACCENT } from "@/lib/color";
 
 /**
  * Textos y fotos del sitio que se pueden editar desde /admin → "Textos y fotos".
  * `default` es lo que se ve si nadie lo cambió. Lo editado se guarda en la tabla
  * `site_content` (ver drizzle/migrations/0004_site_content.sql).
  */
-export type FieldType = "text" | "textarea" | "image" | "choice";
-export type ChoiceOption = { value: string; label: string };
+export type FieldType = "text" | "textarea" | "image" | "choice" | "color";
+export type ChoiceOption = { value: string; label: string; group?: string | undefined };
 export type ContentField = { key: string; label: string; type: FieldType; default: string; cover?: [number, number] | undefined; options?: ChoiceOption[] | undefined };
 export type ContentGroup = { id: string; title: string; hint: string; fields: ContentField[] };
 
 const text = (key: string, label: string, def: string): ContentField => ({ key, label, type: "text", default: def });
 const long = (key: string, label: string, def: string): ContentField => ({ key, label, type: "textarea", default: def });
 const choice = (key: string, label: string, def: string, options: ChoiceOption[]): ContentField => ({ key, label, type: "choice", default: def, options });
+const color = (key: string, label: string, def: string): ContentField => ({ key, label, type: "color", default: def });
 const image = (key: string, label: string, def: string, cover?: [number, number]): ContentField => ({ key, label, type: "image", default: def, ...(cover ? { cover } : {}) });
 
 export const CONTENT_GROUPS: ContentGroup[] = [
@@ -38,6 +40,10 @@ export const CONTENT_GROUPS: ContentGroup[] = [
         { value: "arriba", label: "Arriba" }, { value: "centro", label: "Centro" }, { value: "abajo", label: "Abajo" },
       ]),
       text("home.hero.title", "Título principal", "Cuidado capilar IYOSEI, directo del distribuidor oficial"),
+      choice("home.hero.accent_words", "Palabras del título que van destacadas (al final)", "1", [
+        { value: "1", label: "Solo la última palabra (como ahora)" }, { value: "2", label: "Las dos últimas palabras" }, { value: "0", label: "Ninguna" },
+      ]),
+      color("home.hero.accent", "Color de la palabra destacada", DEFAULT_ACCENT),
       long("home.hero.lead", "Texto debajo del título", "Shampoos, tratamientos y styling para clientas y peluquerías en Paraguay. Pedí por WhatsApp y recibí en el día desde Villa Elisa a zonas cercanas."),
       text("home.hero.cta_products", "Botón negro", "Ver productos"),
       text("home.hero.cta_whatsapp", "Botón de WhatsApp", "Consultar por WhatsApp"),
@@ -48,8 +54,8 @@ export const CONTENT_GROUPS: ContentGroup[] = [
     title: "Tipografías de la web",
     hint: "Cambian en todas las páginas. Si algo no te convence, elegí otra o volvé a la original con “Restaurar”.",
     fields: [
-      choice("font.heading", "Letra de los títulos", DEFAULT_HEADING, HEADING_FONTS.map((f) => ({ value: f.family, label: f.label }))),
-      choice("font.body", "Letra de los textos", DEFAULT_BODY, BODY_FONTS.map((f) => ({ value: f.family, label: f.label }))),
+      choice("font.heading", "Letra de los títulos", DEFAULT_HEADING, HEADING_FONTS.map((f) => ({ value: f.family, label: f.label, group: f.group }))),
+      choice("font.body", "Letra de los textos", DEFAULT_BODY, BODY_FONTS.map((f) => ({ value: f.family, label: f.label, group: f.group }))),
     ],
   },
   {
