@@ -6,6 +6,7 @@ import { catalogQuery, useCatalog } from "@/data/catalog";
 import { useT } from "@/data/site-content";
 import { seoPage } from "@/lib/seo";
 import type { CSSProperties } from "react";
+import { safeAccent } from "@/lib/color";
 
 // Opciones de la portada que se eligen en /admin → Textos y fotos
 const FADE_X: Record<string, string> = { suave: "240px", media: "520px", fuerte: "900px" }; // computadora: hasta dónde se extiende el color
@@ -20,9 +21,11 @@ export const Route = createFileRoute("/")({
 });
 
 /** Última palabra del titular en rosa: un solo gesto de color que sirve para cualquier texto que escribas en el panel. */
-function Headline({ text }: { text: string }) {
-  const i = text.trimEnd().lastIndexOf(" ");
-  return i < 1 ? <>{text}</> : <>{text.slice(0, i)} <em>{text.slice(i + 1)}</em></>;
+function Headline({ text, words }: { text: string; words: number }) {
+  const parts = text.trim().split(/\s+/);
+  const n = Math.min(words, parts.length - 1); // siempre queda al menos una palabra sin destacar
+  if (n < 1) return <>{text}</>;
+  return <>{parts.slice(0, -n).join(" ")} <em>{parts.slice(-n).join(" ")}</em></>;
 }
 
 function Home() {
@@ -32,7 +35,7 @@ function Home() {
     <main>
       <section
         className="hero"
-        style={{ "--fade-x": FADE_X[t("home.hero.shade")], "--clear-y": CLEAR_Y[t("home.hero.shade")], "--fx": FOCUS_X[t("home.hero.focus_x")], "--fy": FOCUS_Y[t("home.hero.focus_y")] } as CSSProperties}
+        style={{ "--fade-x": FADE_X[t("home.hero.shade")], "--clear-y": CLEAR_Y[t("home.hero.shade")], "--accent-word": safeAccent(t("home.hero.accent")), "--fx": FOCUS_X[t("home.hero.focus_x")], "--fy": FOCUS_Y[t("home.hero.focus_y")] } as CSSProperties}
       >
         <img
           className="hero-image"
@@ -46,7 +49,7 @@ function Home() {
         <div className="hero-shade" />
         <div className="container hero-content">
           <div className="hero-copy">
-            <h1><Headline text={t("home.hero.title")} /></h1>
+            <h1><Headline text={t("home.hero.title")} words={Number(t("home.hero.accent_words")) || 0} /></h1>
             <p className="hero-lead">{t("home.hero.lead")}</p>
             <div className="hero-actions">
               <Button asChild size="lg">
