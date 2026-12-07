@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { areaCls, fail, inputCls, PageHead, uploadImage, useRefresh } from "@/components/admin/kit";
 import { BODY_FONTS, HEADING_FONTS, googleFontsHref } from "@/data/fonts";
+import { ACCENT_PRESETS, DEFAULT_ACCENT, MIN_ACCENT_CONTRAST, contrastOnHero, isHex } from "@/lib/color";
 import { CONTENT_DEFAULTS, CONTENT_GROUPS, type ContentField } from "@/data/site-content";
 
 export const Route = createFileRoute("/_authenticated/admin/contenido")({ component: ContentPage });
@@ -98,7 +99,8 @@ function ContentPage() {
                     <label className="text-sm font-medium" htmlFor={f.key}>{f.label}</label>
                     {edited && <Button type="button" variant="ghost" className="h-9 gap-1 px-2 text-xs" onClick={() => set(f.key, f.default)}><RotateCcw size={14} /> Restaurar</Button>}
                   </div>
-                  {f.type === "choice" ? <ChoiceField id={f.key} value={v} options={f.options ?? []} onChange={(u) => set(f.key, u)} />
+                  {f.type === "color" ? <ColorField id={f.key} value={v} onChange={(u) => set(f.key, u)} />
+                    : f.type === "choice" ? <ChoiceField id={f.key} value={v} options={f.options ?? []} onChange={(u) => set(f.key, u)} />
                     : f.type === "image" ? <ImageField value={v} cover={f.cover} onChange={(u) => set(f.key, u)} />
                     : f.type === "textarea" ? <textarea id={f.key} className={areaCls} rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
                     : <input id={f.key} className={inputCls} value={v} onChange={(e) => set(f.key, e.target.value)} />}
@@ -119,7 +121,8 @@ function ContentPage() {
 }
 
 /** Lista desplegable; en las tipografías muestra cómo se ve la letra elegida antes de guardar. */
-function ChoiceField({ id, value, options, onChange }: { id: string; value: string; options: { value: string; label: string }[]; onChange: (v: string) => void }) {
+function ChoiceField({ id, value, options, onChange }: { id: string; value: string; options: { value: string; label: string; group?: string | undefined }[]; onChange: (v: string) => void }) {
+  const groups = [...new Set(options.map((o) => o.group ?? ""))];
   const font = id.startsWith("font.") ? [...HEADING_FONTS, ...BODY_FONTS].find((f) => f.family === value) : undefined;
   useEffect(() => {
     if (!font) return;
@@ -132,9 +135,40 @@ function ChoiceField({ id, value, options, onChange }: { id: string; value: stri
   return (
     <div className="space-y-2">
       <select id={id} className={inputCls} value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        {groups.some(Boolean)
+          ? groups.map((g) => <optgroup key={g} label={g}>{options.filter((o) => (o.group ?? "") === g).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</optgroup>)
+          : options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       {font && <p className="rounded-lg border bg-muted px-4 py-3 text-2xl" style={{ fontFamily: font.stack }}>Cuidado capilar profesional</p>}
+    </div>
+  );
+}
+
+/** Muestras de color + "Otro color"; avisa si el color elegido no se leería sobre la portada. */
+function ColorField({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
+  const valid = isHex(value);
+  const ratio = valid ? contrastOnHero(value) : 0;
+  const readable = valid && ratio >= MIN_ACCENT_CONTRAST;
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2">
+        {ACCENT_PRESETS.map((p) => (
+          <button key={p.hex} type="button" title={p.name} aria-label={p.name} onClick={() => onChange(p.hex)}
+            className={`size-11 rounded-full border-2 ${value.toLowerCase() === p.hex ? "border-foreground ring-2 ring-ring ring-offset-2" : "border-border"}`}
+            style={{ background: p.hex }} />
+        ))}
+        <label className="flex h-11 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm">
+          <input id={id} type="color" value={valid ? value : DEFAULT_ACCENT} onChange={(e) => onChange(e.target.value)} className="size-6 cursor-pointer border-0 bg-transparent p-0" />
+          Otro color
+        </label>
+      </div>
+      <div className="flex items-center gap-3 rounded-lg px-4 py-3" style={{ background: "#2c1021" }}>
+        <span className="text-2xl font-semibold" style={{ color: readable ? value : DEFAULT_ACCENT }}>oficial</span>
+        <span className="text-xs" style={{ color: "#ffffffb3" }}>así se ve sobre la portada</span>
+      </div>
+      <p className={`text-sm ${readable ? "text-muted-foreground" : "text-destructive"}`}>
+        {readable ? `Se lee bien (contraste ${ratio.toFixed(1)}).` : "Con ese color casi no se lee: en la web se usará el rosa original. Elegí uno más claro."}
+      </p>
     </div>
   );
 }
