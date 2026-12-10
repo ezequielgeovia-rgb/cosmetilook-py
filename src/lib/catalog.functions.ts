@@ -1,9 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { ttlCache } from "@/lib/ttl-cache";
 
 /** Lectura pública del catálogo (solo filas visibles según las reglas de la base de datos). */
-export const getPublicCatalog = createServerFn({ method: "GET" }).handler(async () => {
+const loadCatalog = async () => {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
   const db = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
     auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
@@ -41,4 +42,10 @@ export const getPublicCatalog = createServerFn({ method: "GET" }).handler(async 
     settings: settings.data,
     content,
   };
-});
+};
+
+// El catálogo se vuelve a leer como mucho cada 20 s: la portada responde más rápido y la base de datos recibe menos pedidos.
+// Lo que edites en el panel se ve en la web en menos de 20 segundos. En desarrollo no se guarda nada.
+const cachedCatalog = ttlCache(import.meta.env.PROD ? 20_000 : 0, loadCatalog);
+
+export const getPublicCatalog = createServerFn({ method: "GET" }).handler(() => cachedCatalog());
