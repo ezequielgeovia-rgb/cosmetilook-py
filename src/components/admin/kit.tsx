@@ -40,7 +40,7 @@ export async function removeMediaByUrl(url: string | null | undefined) {
 }
 
 /** Achica la foto (máx. 1600 px, sin deformar) y la guarda en el almacenamiento privado. */
-export async function uploadImage(file: File, folder: string, opts?: { cover?: [number, number] }): Promise<string> {
+export async function uploadImage(file: File, folder: string, opts?: { cover?: [number, number]; maxSize?: number }): Promise<string> {
   let blob: Blob = file;
   let ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
   if (file.type.startsWith("image/") && !file.type.includes("svg") && !file.type.includes("icon")) {
@@ -59,11 +59,11 @@ export async function uploadImage(file: File, folder: string, opts?: { cover?: [
       for (const q of [0.7, 0.6, 0.5]) { if (blob.size <= 300 * 1024) break; blob = await toBlob("image/jpeg", q); }
       ext = "jpg";
     } else {
-      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const scale = Math.min(1, (opts?.maxSize ?? 1600) / Math.max(bmp.width, bmp.height));
       canvas.width = Math.round(bmp.width * scale);
       canvas.height = Math.round(bmp.height * scale);
       ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-      blob = await toBlob("image/webp", 0.85);
+      blob = await toBlob("image/webp", opts?.maxSize && opts.maxSize <= 900 ? 0.8 : 0.85);
       ext = "webp";
     }
   }
