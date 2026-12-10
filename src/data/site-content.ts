@@ -4,6 +4,7 @@ import still from "@/assets/product-still.jpg";
 import { useCatalog } from "@/data/catalog";
 import { BODY_FONTS, DEFAULT_BODY, DEFAULT_HEADING, HEADING_FONTS } from "@/data/fonts";
 import { DEFAULT_ACCENT } from "@/lib/color";
+import { DEFAULT_ORIGIN } from "@/lib/structured-data";
 
 /**
  * Textos y fotos del sitio que se pueden editar desde /admin → "Textos y fotos".
@@ -12,7 +13,7 @@ import { DEFAULT_ACCENT } from "@/lib/color";
  */
 export type FieldType = "text" | "textarea" | "image" | "choice" | "color";
 export type ChoiceOption = { value: string; label: string; group?: string | undefined };
-export type ContentField = { key: string; label: string; type: FieldType; default: string; cover?: [number, number] | undefined; options?: ChoiceOption[] | undefined };
+export type ContentField = { key: string; label: string; type: FieldType; default: string; cover?: [number, number] | undefined; options?: ChoiceOption[] | undefined; companion?: string | undefined };
 export type ContentGroup = { id: string; title: string; hint: string; fields: ContentField[] };
 
 const text = (key: string, label: string, def: string): ContentField => ({ key, label, type: "text", default: def });
@@ -27,7 +28,7 @@ export const CONTENT_GROUPS: ContentGroup[] = [
     title: "Inicio · Portada",
     hint: "Lo primero que se ve al entrar a la web.",
     fields: [
-      image("home.hero.image", "Foto de portada (queda de fondo, detrás del título)", hero),
+      { ...image("home.hero.image", "Foto de portada (queda de fondo, detrás del título)", hero), companion: "home.hero.image_sm" },
       choice("home.hero.shade", "Cuánta foto se ve junto al texto (el texto siempre se lee bien)", "media", [
         { value: "suave", label: "Suave: se ve más la foto" },
         { value: "media", label: "Media (recomendada)" },
@@ -96,6 +97,7 @@ export const CONTENT_GROUPS: ContentGroup[] = [
     hint: "Es lo que se ve cuando compartís el enlace por WhatsApp o redes, y lo que muestra Google. Título: hasta 60 letras. Descripción: hasta 155. WhatsApp guarda la vista previa unos días; para verla al instante, agregá ?v=2 al final del enlace al compartirlo.",
     fields: [
       image("seo.image", "Foto al compartir el enlace (se recorta al centro, en horizontal)", "", [1200, 630]),
+      text("seo.site_url", "Dirección principal de tu web (cámbiala cuando tengas tu propio dominio)", DEFAULT_ORIGIN),
       text("seo.home.title", "Inicio · título", "Cosmetilook PY – Productos IYOSEI para el cuidado capilar en Paraguay"),
       long("seo.home.description", "Inicio · descripción", "Distribuidor oficial de IYOSEI en Paraguay. Cuidado capilar para clientas y peluquerías, con pedidos por WhatsApp."),
       text("seo.products.title", "Productos · título", "Productos capilares | Cosmetilook PY"),
@@ -192,9 +194,13 @@ export const CONTENT_GROUPS: ContentGroup[] = [
   },
 ];
 
-export const CONTENT_DEFAULTS: Record<string, string> = Object.fromEntries(
-  CONTENT_GROUPS.flatMap((g) => g.fields.map((f) => [f.key, f.default])),
-);
+/** Claves que se guardan junto a otra y no se muestran en el panel: la versión liviana de la foto de portada (celulares). */
+export const COMPANION_DEFAULTS: Record<string, string> = { "home.hero.image_sm": "" };
+
+export const CONTENT_DEFAULTS: Record<string, string> = {
+  ...Object.fromEntries(CONTENT_GROUPS.flatMap((g) => g.fields.map((f) => [f.key, f.default]))),
+  ...COMPANION_DEFAULTS,
+};
 
 /** Devuelve el texto/foto editado desde el panel, o el original si no se tocó. */
 export function useT() {

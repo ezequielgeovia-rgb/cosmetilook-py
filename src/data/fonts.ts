@@ -58,6 +58,33 @@ export const BODY_FONTS: FontOption[] = [
   { family: "Spectral", label: "Spectral · con serifa, elegante para leer", group: "Con serifa (lectura clásica)", gf: "Spectral:wght@400;500;600", stack: '"Spectral", Georgia, "Times New Roman", serif' },
 ];
 
+/** Tipografías que se sirven desde este mismo sitio (más rápido: no hay que pedirle nada a Google). */
+export const SELF_HOSTED: Record<string, string[]> = {
+  "Bodoni Moda": ["/fonts/bodoni-moda-latin-opsz.woff2"],
+  "DM Sans": ["/fonts/dm-sans-latin-400.woff2", "/fonts/dm-sans-latin-500.woff2"],
+};
+
+export type HeadLink = { rel: string; href: string; as?: string; type?: string; crossOrigin?: "anonymous" };
+
+/**
+ * Enlaces del <head> para las dos tipografías elegidas: las propias se precargan; solo las demás se piden a Google.
+ */
+export function fontLinks(fonts: { heading: FontOption; body: FontOption }): HeadLink[] {
+  const chosen = [fonts.heading, fonts.body];
+  const remote = chosen.filter((f) => !(f.family in SELF_HOSTED));
+  const local = [...new Set(chosen.flatMap((f) => SELF_HOSTED[f.family] ?? []))];
+  return [
+    ...local.map((href): HeadLink => ({ rel: "preload", as: "font", type: "font/woff2", href, crossOrigin: "anonymous" })),
+    ...(remote.length
+      ? [
+          { rel: "preconnect", href: "https://fonts.googleapis.com" } as HeadLink,
+          { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" } as HeadLink,
+          { rel: "stylesheet", href: googleFontsHref(remote) } as HeadLink,
+        ]
+      : []),
+  ];
+}
+
 export const DEFAULT_HEADING = "Bodoni Moda";
 export const DEFAULT_BODY = "DM Sans";
 
