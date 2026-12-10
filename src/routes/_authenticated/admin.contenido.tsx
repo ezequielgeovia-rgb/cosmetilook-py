@@ -97,11 +97,11 @@ function ContentPage() {
                 <div key={f.key} className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <label className="text-sm font-medium" htmlFor={f.key}>{f.label}</label>
-                    {edited && <Button type="button" variant="ghost" className="h-9 gap-1 px-2 text-xs" onClick={() => set(f.key, f.default)}><RotateCcw size={14} /> Restaurar</Button>}
+                    {edited && <Button type="button" variant="ghost" className="h-9 gap-1 px-2 text-xs" onClick={() => { set(f.key, f.default); if (f.companion) set(f.companion, ""); }}><RotateCcw size={14} /> Restaurar</Button>}
                   </div>
                   {f.type === "color" ? <ColorField id={f.key} value={v} onChange={(u) => set(f.key, u)} />
                     : f.type === "choice" ? <ChoiceField id={f.key} value={v} options={f.options ?? []} onChange={(u) => set(f.key, u)} />
-                    : f.type === "image" ? <ImageField value={v} cover={f.cover} onChange={(u) => set(f.key, u)} />
+                    : f.type === "image" ? <ImageField value={v} cover={f.cover} onChange={(u) => set(f.key, u)} onCompanion={f.companion ? (u) => set(f.companion!, u) : undefined} />
                     : f.type === "textarea" ? <textarea id={f.key} className={areaCls} rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
                     : <input id={f.key} className={inputCls} value={v} onChange={(e) => set(f.key, e.target.value)} />}
                 </div>
@@ -173,7 +173,7 @@ function ColorField({ id, value, onChange }: { id: string; value: string; onChan
   );
 }
 
-function ImageField({ value, onChange, cover }: { value: string; onChange: (url: string) => void; cover?: [number, number] | undefined }) {
+function ImageField({ value, onChange, cover, onCompanion }: { value: string; onChange: (url: string) => void; cover?: [number, number] | undefined; onCompanion?: ((url: string) => void) | undefined }) {
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   return (
@@ -184,7 +184,12 @@ function ImageField({ value, onChange, cover }: { value: string; onChange: (url:
           const f = e.target.files?.[0]; e.target.value = "";
           if (!f) return;
           setBusy(true);
-          try { onChange(await uploadImage(f, "site", cover ? { cover } : undefined)); toast.success("Foto subida. Tocá Guardar para publicarla."); } catch (err) { fail(err); } finally { setBusy(false); }
+          try {
+            // La foto de portada se sube también en una versión liviana para celulares (carga más rápido).
+            if (onCompanion) { const [big, small] = await Promise.all([uploadImage(f, "site"), uploadImage(f, "site", { maxSize: 800 })]); onChange(big); onCompanion(small); }
+            else onChange(await uploadImage(f, "site", cover ? { cover } : undefined));
+            toast.success("Foto subida. Tocá Guardar para publicarla.");
+          } catch (err) { fail(err); } finally { setBusy(false); }
         }} />
         <Button type="button" variant="outline" className="h-11" onClick={() => ref.current?.click()} disabled={busy}>
           {busy ? <Loader2 className="animate-spin" /> : <ImagePlus />} {value ? "Cambiar foto" : "Subir foto"}
