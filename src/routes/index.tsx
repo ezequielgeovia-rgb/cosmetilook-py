@@ -7,6 +7,7 @@ import { useT } from "@/data/site-content";
 import { seoPage } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { safeAccent } from "@/lib/color";
+import { heroLinks } from "@/lib/preload";
 
 // Opciones de la portada que se eligen en /admin → Textos y fotos
 const FADE_X: Record<string, string> = { suave: "240px", media: "520px", fuerte: "900px" }; // computadora: hasta dónde se extiende el color
@@ -16,7 +17,7 @@ const FOCUS_Y: Record<string, string> = { arriba: "10%", centro: "40%", abajo: "
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
-  head: ({ loaderData }) => seoPage(loaderData?.content, "home"),
+  head: ({ loaderData }) => ({ ...seoPage(loaderData?.content, "home"), links: heroLinks(loaderData?.content) }),
   component: Home,
 });
 
@@ -40,6 +41,8 @@ function Home() {
         <img
           className="hero-image"
           src={t("home.hero.image")}
+          srcSet={t("home.hero.image_sm") ? `${t("home.hero.image_sm")} 800w, ${t("home.hero.image")} 1600w` : undefined}
+          sizes="100vw"
           alt="Mujer de espaldas con el cabello largo, oscuro y brillante"
           width="1600"
           height="1008"

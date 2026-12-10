@@ -9,13 +9,17 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { Header, Footer, FloatWhatsApp } from "@/components/site/shared";
 import { CartBar, CartProvider, CartSheet } from "@/components/site/cart";
-import { Toaster } from "@/components/ui/sonner";
-import { fontVariablesCss, googleFontsHref, resolveFonts } from "@/data/fonts";
+import { browserContext } from "@/lib/auth-attacher-lazy";
+import { originOf } from "@/lib/preload";
+import { graph, jsonLdScript, organizationJsonLd, siteOrigin, websiteJsonLd } from "@/lib/structured-data";
+
+// El aviso emergente solo se usa en el panel: no se descarga para quien mira el catálogo.
+const Toaster = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
+import { fontLinks, fontVariablesCss, resolveFonts } from "@/data/fonts";
 import { catalogQuery } from "@/data/catalog";
-import { supabase } from "@/integrations/supabase/client";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -74,6 +78,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogQuery),
   head: ({ loaderData }) => {
     const fonts = resolveFonts(loaderData?.content);
+    const logoOrigin = originOf(loaderData?.settings?.logo_url);
+    const origin = siteOrigin(loaderData?.content);
     return {
     meta: [
       { charSet: "utf-8" },
@@ -88,12 +94,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: googleFontsHref([fonts.heading, fonts.body]) },
+      ...fontLinks(fonts),
+      ...(logoOrigin ? [{ rel: "preconnect", href: logoOrigin }] : []),
       loaderData?.settings?.favicon_url ? { rel: "icon", href: loaderData.settings.favicon_url } : { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
     styles: [{ children: fontVariablesCss(fonts) }],
+    scripts: [jsonLdScript(graph(organizationJsonLd(loaderData?.settings, origin), websiteJsonLd(loaderData?.settings?.trade_name || "Cosmetilook PY", origin)))],
     };
   },
   shellComponent: RootShell,
@@ -122,14 +128,22 @@ function RootComponent() {
   const path = useLocation({ select: (l) => l.pathname });
   const isAdmin = path.startsWith("/admin") || path === "/auth" || path === "/reset-password";
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+    // El cliente de Supabase es pesado: solo se carga en el panel o si este navegador ya tiene una sesión.
+    if (!isAdmin && !browserContext()) return;
+    let off: (() => void) | undefined;
+    let dead = false;
+    void import("@/integrations/supabase/client").then(({ supabase }) => {
+      if (dead) return;
+      const { data } = supabase.auth.onAuthStateChange((event) => {
+        if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+        router.invalidate();
+        if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+      });
+      off = () => data.subscription.unsubscribe();
     });
-    return () => data.subscription.unsubscribe();
-  }, [router, queryClient]);
-  if (isAdmin) return <QueryClientProvider client={queryClient}><Outlet /><Toaster richColors position="top-center" /></QueryClientProvider>;
+    return () => { dead = true; off?.(); };
+  }, [router, queryClient, isAdmin]);
+  if (isAdmin) return <QueryClientProvider client={queryClient}><Outlet /><Suspense fallback={null}><Toaster richColors position="top-center" /></Suspense></QueryClientProvider>;
 
   return (
     <QueryClientProvider client={queryClient}>

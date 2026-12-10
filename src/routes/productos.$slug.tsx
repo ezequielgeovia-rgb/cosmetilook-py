@@ -7,10 +7,23 @@ import { AddToCart } from "@/components/site/cart";
 import { buildCatalog, catalogQuery, consultMessage, useCatalog, useSettings } from "@/data/catalog";
 import { whatsappUrl } from "@/services/whatsapp";
 import { seo } from "@/lib/seo";
+import { breadcrumbJsonLd, graph, jsonLdScript, productJsonLd, siteOrigin } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/productos/$slug")({
-  loader: async ({ params, context }) => { const raw = await context.queryClient.ensureQueryData(catalogQuery); const product = buildCatalog(raw).products.find(p => p.slug === params.slug); if (!product) throw notFound(); return { name: product.name, presentation: product.presentation, description: product.description, image: product.image }; },
-  head: ({ loaderData }) => seo(loaderData ? `${loaderData.name} ${loaderData.presentation}` : "Producto no encontrado", loaderData?.description?.slice(0, 155) || "Producto de Cosmetilook PY.", loaderData?.image),
+  loader: async ({ params, context }) => { const raw = await context.queryClient.ensureQueryData(catalogQuery); const product = buildCatalog(raw).products.find(p => p.slug === params.slug); if (!product) throw notFound(); const origin = siteOrigin(raw.content);
+    const ld = jsonLdScript(graph(
+      productJsonLd(product, raw.settings, origin),
+      breadcrumbJsonLd([
+        { name: "Productos", path: "/productos" },
+        { name: product.category, path: `/productos?categoria=${encodeURIComponent(product.category)}` },
+        { name: product.name, path: `/productos/${product.slug}` },
+      ], origin),
+    ));
+    return { name: product.name, presentation: product.presentation, description: product.description, image: product.image, ld }; },
+  head: ({ loaderData }) => ({
+    ...seo(loaderData ? `${loaderData.name} ${loaderData.presentation}` : "Producto no encontrado", loaderData?.description?.slice(0, 155) || "Producto de Cosmetilook PY.", loaderData?.image),
+    scripts: loaderData ? [loaderData.ld] : [],
+  }),
   component: ProductPage,
   notFoundComponent: () => <div className="container missing-page"><h1>Producto no encontrado</h1><Button asChild><Link to="/productos">Volver a productos</Link></Button></div>,
 });
