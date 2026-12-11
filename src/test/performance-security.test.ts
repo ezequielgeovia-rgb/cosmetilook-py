@@ -35,9 +35,16 @@ describe("caché del catálogo", () => {
     clock = 1001; expect((await get()).n).toBe(2);
     expect(load).toHaveBeenCalledTimes(2);
   });
-  it("visitas simultáneas comparten una sola carga, y los errores no se guardan", async () => {
+  it("una visita cancelada a la mitad NO bloquea a las siguientes (el error que dejó el sitio caído)", async () => {
+    let calls = 0;
+    const get = ttlCache(1000, () => (++calls === 1 ? new Promise<number>(() => {}) : Promise.resolve(calls)));
+    void get(); // visita A: su carga nunca termina (se canceló)
+    const b = await Promise.race([get(), new Promise<string>((r) => setTimeout(() => r("BLOQUEADA"), 200))]);
+    expect(b).toBe(2); // visita B responde con su propia carga
+  });
+  it("nunca devuelve una promesa guardada de otra visita, y los errores no se guardan", async () => {
     let calls = 0; const get = ttlCache(1000, async () => { calls++; await new Promise((r) => setTimeout(r, 10)); return calls; });
-    await Promise.all([get(), get(), get()]); expect(calls).toBe(1);
+    await Promise.all([get(), get(), get()]); expect(calls).toBe(3);
     let fail = true; const g2 = ttlCache(1000, async () => { if (fail) throw new Error("x"); return 7; });
     await expect(g2()).rejects.toThrow(); fail = false; expect(await g2()).toBe(7);
   });
