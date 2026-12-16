@@ -12,7 +12,7 @@ export function InquiryForm({ kind }: { kind: "contacto" | "distribuidores" }) {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const entries = [...fd.entries()].map(([k, v]) => [k, String(v)] as const);
+    const entries = [...fd.entries()].map(([k, v]) => [k, String(v).trim()] as const).filter(([, v]) => v !== "");
     const get = (k: string) => (fd.get(k) as string | null)?.trim() ?? "";
     const text = `Hola Cosmetilook PY, quiero hacer una consulta${distributor ? " sobre distribución" : ""}.\n\n${entries.map(([k, v]) => `${k}: ${v}`).join("\n")}`;
     openWhatsApp(s.whatsapp_number, text);
@@ -24,6 +24,16 @@ export function InquiryForm({ kind }: { kind: "contacto" | "distribuidores" }) {
     });
     setSent(true);
   }
-  const fields = distributor ? ["Nombre", "Apellido", "Teléfono", "WhatsApp", "Email", "Ciudad", "Departamento", "Tipo de negocio"] : ["Nombre", "WhatsApp", "Email"];
-  return <form className="inquiry-form" onSubmit={submit}><div className="form-grid">{fields.map(field => <label key={field}>{field}<input name={field} type={field === "Email" ? "email" : field === "WhatsApp" || field === "Teléfono" ? "tel" : "text"} required placeholder={field === "Tipo de negocio" ? "Ej. peluquería, distribuidora..." : `Tu ${field.toLowerCase()}`}/></label>)}</div><label>Mensaje<textarea name="Mensaje" required rows={5} placeholder="Tu mensaje"/></label><Button type="submit" size="lg" className="form-submit">Enviar consulta <ArrowUpRight size={17}/></Button><p className="form-note">Al continuar, se abrirá WhatsApp con tu mensaje preparado. Confirmá el envío allí.</p>{sent && <p role="status" className="form-status">Recibimos tu consulta y se abrió WhatsApp con tu mensaje. Confirmá el envío allí.</p>}</form>;
+  const fields = distributor ? ["Nombre", "WhatsApp", "Ciudad", "Tipo de negocio", "Email"] : ["Nombre", "WhatsApp", "Email"];
+  return <form className="inquiry-form" onSubmit={submit}>
+    <p className="form-note">Solo necesitamos tu nombre y WhatsApp para conversar. Los demás datos son opcionales.</p>
+    <div className="form-grid">{fields.map(field => {
+      const required = field === "Nombre" || field === "WhatsApp";
+      return <label key={field}>{field}{!required && " (opcional)"}<input name={field} type={field === "Email" ? "email" : field === "WhatsApp" ? "tel" : "text"} required={required} maxLength={field === "WhatsApp" ? 60 : field === "Ciudad" ? 120 : 200} placeholder={field === "Tipo de negocio" ? "Ej. peluquería, reventa..." : `Tu ${field.toLowerCase()}`}/></label>;
+    })}</div>
+    <label>Mensaje (opcional)<textarea name="Mensaje" maxLength={4000} rows={3} placeholder="Si querés, contanos qué estás buscando"/></label>
+    <Button type="submit" size="lg" className="form-submit">Enviar consulta <ArrowUpRight size={17}/></Button>
+    <p className="form-note">Al continuar, se abrirá WhatsApp con tu mensaje preparado. Confirmá el envío allí.</p>
+    {sent && <p role="status" className="form-status">Se preparó tu consulta para WhatsApp. Confirmá el envío allí.</p>}
+  </form>;
 }
