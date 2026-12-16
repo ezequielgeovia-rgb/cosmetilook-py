@@ -26,9 +26,9 @@ export function InquiryForm({ kind }: { kind: "contacto" | "distribuidores" }) {
   }
   const fields = distributor ? ["Nombre", "WhatsApp", "Ciudad", "Tipo de negocio", "Email"] : ["Nombre", "WhatsApp", "Email"];
   return <form className="inquiry-form" onSubmit={submit}>
-    <p className="form-note">Solo necesitamos tu nombre y WhatsApp para conversar. Los demás datos son opcionales.</p>
+    <p className="form-note">Solo necesitamos tu nombre, WhatsApp y ciudad para conversar. Los demás datos son opcionales.</p>
     <div className="form-grid">{fields.map(field => {
-      const required = field === "Nombre" || field === "WhatsApp";
+      const required = field === "Nombre" || field === "WhatsApp" || field === "Ciudad";
       return <label key={field}>{field}{!required && " (opcional)"}<input name={field} type={field === "Email" ? "email" : field === "WhatsApp" ? "tel" : "text"} required={required} maxLength={field === "WhatsApp" ? 60 : field === "Ciudad" ? 120 : 200} placeholder={field === "Tipo de negocio" ? "Ej. peluquería, reventa..." : `Tu ${field.toLowerCase()}`}/></label>;
     })}</div>
     <label>Mensaje (opcional)<textarea name="Mensaje" maxLength={4000} rows={3} placeholder="Si querés, contanos qué estás buscando"/></label>
