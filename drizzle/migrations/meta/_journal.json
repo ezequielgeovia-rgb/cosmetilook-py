@@ -43,6 +43,13 @@
       "when": 1796296582730,
       "tag": "0005_create_site_content",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798485486925,
+      "tag": "0006_update_site_content_envios",
+      "breakpoints": true
     }
   ]
 }

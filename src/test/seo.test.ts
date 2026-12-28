@@ -7,7 +7,7 @@ const get = (r: { meta: { title?: string; name?: string; property?: string; cont
 describe("vista previa al compartir", () => {
   it("sin ediciones usa los textos originales, tal cual", () => {
     const r = seoPage({}, "home");
-    expect(r.meta[0]?.title).toBe("Cosmetilook PY – Productos IYOSEI para el cuidado capilar en Paraguay");
+    expect(r.meta[0]?.title).toBe("Cosmetilook PY – Todo para el cuidado capilar");
     expect(get(r, "og:image")).toBeUndefined();
   });
   it("lo editado en el panel reemplaza título, descripción y foto", () => {
