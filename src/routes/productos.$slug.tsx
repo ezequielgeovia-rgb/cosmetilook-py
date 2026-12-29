@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { ConsultButton, Price, ProductGrid, ProductPhoto, SectionHeading, StatusBadge } from "@/components/site/shared";
-import { AddToCart } from "@/components/site/cart";
+import { AddToCart, ViewOrderButton } from "@/components/site/cart";
 import { buildCatalog, catalogQuery, consultMessage, useCatalog, useSettings } from "@/data/catalog";
 import { whatsappUrl } from "@/services/whatsapp";
 import { seo } from "@/lib/seo";
@@ -76,6 +76,7 @@ function ProductPage() {
     </div>
     {related.length > 0 && <section className="section section-soft"><div className="container"><SectionHeading title="Productos relacionados"/><ProductGrid items={related}/></div></section>}
     <div className="mobile-buy-bar">
+      <ViewOrderButton/>
       <Price product={product}/>
       {available
         ? <><AddToCart product={product}/><a className="buy-bar-wa" href={whatsappUrl(settings.whatsapp_number, consultMessage(product, settings))} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"><MessageCircle size={22}/></a></>

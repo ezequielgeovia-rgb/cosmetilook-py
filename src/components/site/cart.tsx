@@ -103,17 +103,27 @@ export function CartButton() {
   );
 }
 
-/** Barra fija "Ver pedido" que aparece cuando ya hay productos agregados. */
-export function CartBar() {
-  const { open, setOpen } = useCart();
+function OrderButton({ className }: { className: string }) {
+  const { setOpen } = useCart();
   const { units, total, priced } = useOrder();
-  if (open || units === 0) return null;
+  if (units === 0) return null;
   return (
-    <button type="button" className="cart-bar" onClick={() => setOpen(true)}>
+    <button type="button" className={className} onClick={() => setOpen(true)}>
       <span><ShoppingBag size={18} /> Ver pedido ({units})</span>
       {priced > 0 && <strong>{formatGs(total)}</strong>}
     </button>
   );
+}
+
+/** Barra fija "Ver pedido" que aparece cuando ya hay productos agregados. */
+export function CartBar() {
+  const { open } = useCart();
+  return open ? null : <OrderButton className="cart-bar" />;
+}
+
+/** "Ver pedido" dentro de la barra de compra de la ficha, en celular. */
+export function ViewOrderButton() {
+  return <OrderButton className="buy-bar-order" />;
 }
 
 export function CartSheet() {

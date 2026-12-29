@@ -829,3 +829,22 @@ html { -webkit-tap-highlight-color: color-mix(in oklch, var(--primary) 18%, tran
   .cart-head p { display: none; }
   .cart-foot { padding-top: 12px; }
 }
+
+/* ───────────────────────── "Ver pedido" en la ficha ───────────────────────── */
+@media (max-width: 700px) {
+  .mobile-buy-bar { flex-wrap: wrap; row-gap: 10px; }
+  .buy-bar-order {
+    flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: 48px; padding-inline: 16px; border: 0; border-radius: var(--radius-control); cursor: pointer;
+    background: var(--foreground); color: var(--background); font-size: 15px; font-weight: 500;
+  }
+  .buy-bar-order > span { display: inline-flex; align-items: center; gap: 10px; }
+  .buy-bar-order strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+  body:has(.mobile-buy-bar) .site-footer { padding-bottom: 96px; }
+  body:has(.buy-bar-order) .site-footer { padding-bottom: 156px; }
+}
+
+/* Mientras la web publicada muestre el cartel de Lovable (ocupa los 36px de abajo), los botones se ubican por encima */
+body:has(#lovable-badge) .mobile-buy-bar { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+body:has(#lovable-badge) .cart-bar, body:has(#lovable-badge) .floating-wa { bottom: 48px; }
+body:has(#lovable-badge) .cart-foot { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
