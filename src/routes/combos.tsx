@@ -19,7 +19,7 @@ function Combos() {
       <PageIntro title={t("combos.title")} description={t("combos.description")} />
       <section className="section container">
         {combos.length ? (
-          <div className="product-grid">
+          <div className="product-grid combo-grid">
             <h2 className="sr-only">Combos disponibles</h2>
             {combos.map((c) => (
               <ComboCard key={c.id} combo={c} />

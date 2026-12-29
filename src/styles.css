@@ -812,3 +812,20 @@ a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a, button, input, select, textarea, summary { touch-action: manipulation; }
 html { -webkit-tap-highlight-color: color-mix(in oklch, var(--primary) 18%, transparent); }
 .cart-list { overscroll-behavior: contain; }
+
+/* ───────────────────────── Celular: comprar sin estorbos ───────────────────────── */
+.price-amount { white-space: nowrap; }
+.product-info h3, .combo-items { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 700px) {
+  .mobile-buy-bar .label-extra { display: none; }
+  .mobile-buy-bar .add-btn { white-space: nowrap; }
+  /* Los combos tienen listas largas: una sola columna */
+  .combo-grid { grid-template-columns: minmax(0, 1fr); }
+  .combo-grid .product-image { aspect-ratio: 4 / 3; }
+}
+/* Pantallas bajas: más lugar para ver los productos del pedido */
+@media (max-height: 640px) {
+  .cart-head { padding-block: 16px 8px; }
+  .cart-head p { display: none; }
+  .cart-foot { padding-top: 12px; }
+}
