@@ -82,7 +82,7 @@ function ContentPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <PageHead title="Textos y fotos" />
-      <p className="text-sm text-muted-foreground">Cambia los textos y las fotos de la web desde acá. Lo que no toques queda como está. Con “Restaurar” volvés al original.</p>
+      <p className="text-sm text-muted-foreground">Cambiá los textos y las fotos de la web desde acá. Cada sección indica dónde se ve el cambio: Inicio y Nosotros tienen textos independientes, aunque hablen de lo mismo. Después de guardar, abrí esa página para comprobarlo. Lo que no toques queda como está. Con “Restaurar” volvés al original.</p>
       {CONTENT_GROUPS.map((g, i) => (
         <details key={g.id} open={i === 0} className="rounded-xl border bg-card">
           <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-3 text-base font-semibold">

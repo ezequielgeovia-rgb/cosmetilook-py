@@ -26,7 +26,7 @@ export const CONTENT_GROUPS: ContentGroup[] = [
   {
     id: "inicio-portada",
     title: "Inicio · Portada",
-    hint: "Lo primero que se ve al entrar a la web.",
+    hint: "Se ve arriba de todo en Inicio. Para cambiar la frase de envíos de la portada, editá “Texto debajo del título”. Este texto es independiente de la página Nosotros.",
     fields: [
       { ...image("home.hero.image", "Foto de portada (queda de fondo, detrás del título)", hero), companion: "home.hero.image_sm" },
       choice("home.hero.shade", "Cuánta foto se ve junto al texto (el texto siempre se lee bien)", "media", [
@@ -62,7 +62,7 @@ export const CONTENT_GROUPS: ContentGroup[] = [
   {
     id: "inicio-secciones",
     title: "Inicio · Secciones",
-    hint: "Títulos y bloques que siguen a la portada.",
+    hint: "Se ven en Inicio, debajo de la portada. “Texto de Quiénes somos” cambia ese bloque de Inicio, no la página Nosotros. Cada texto se guarda por separado.",
     fields: [
       text("home.categories.title", "Título de categorías", "Categorías"),
       text("home.featured.title", "Título de destacados", "Productos destacados"),
@@ -119,7 +119,7 @@ export const CONTENT_GROUPS: ContentGroup[] = [
   {
     id: "nosotros",
     title: "Página Nosotros",
-    hint: "",
+    hint: "Estos cambios se ven al abrir Nosotros desde el menú. No cambian la portada ni el bloque Quiénes somos de Inicio; esos textos se editan en Inicio · Portada e Inicio · Secciones.",
     fields: [
       text("about.title", "Título de la página", "Sobre Cosmetilook"),
       text("about.description", "Subtítulo", "Distribuidor de productos de cuidado capilar en Paraguay"),
