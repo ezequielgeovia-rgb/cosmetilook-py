@@ -137,7 +137,7 @@ function ProductEditor() {
             <Field label="Precio actual (Gs.)" hint="Vacío = no se muestra precio."><input className={inputCls} inputMode="numeric" value={f.price} onChange={(e) => set("price", e.target.value)} /></Field>
             <Field label="Precio anterior (Gs.)" hint="Si es mayor al actual, se muestra como oferta."><input className={inputCls} inputMode="numeric" value={f.compare_at_price} onChange={(e) => set("compare_at_price", e.target.value)} /></Field>
             <Field label="Descuento % (opcional)" hint="Si no ponés precio actual, se calcula con el anterior."><input className={inputCls} inputMode="decimal" value={f.discount_percent} onChange={(e) => set("discount_percent", e.target.value)} /></Field>
-            <Field label="Stock" hint="Vacío = no se controla."><input className={inputCls} inputMode="numeric" value={f.stock} onChange={(e) => set("stock", e.target.value)} /></Field>
+            <Field label="Stock" hint="Solo para tu control. Para que la web diga sin stock, cambiá Estado (más abajo)."><input className={inputCls} inputMode="numeric" value={f.stock} onChange={(e) => set("stock", e.target.value)} /></Field>
             <Field label="Aviso de stock bajo desde"><input className={inputCls} inputMode="numeric" value={f.low_stock_threshold} onChange={(e) => set("low_stock_threshold", e.target.value)} /></Field>
           </div>
           <Toggle label="Mostrar etiqueta OFERTA" checked={f.is_offer} onChange={(v) => set("is_offer", v)} />

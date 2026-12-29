@@ -16,6 +16,14 @@ const messages = [
   ["general_message", "Mensaje general de WhatsApp"], ["product_message", "Mensaje para productos (usá [PRODUCTO])"], ["soon_message", "Mensaje para productos Próximamente (usá [PRODUCTO])"], ["combo_message", "Mensaje para combos (usá [COMBO])"],
 ] as const;
 
+// Campos que se guardan pero que la web no muestra: se avisa para que no parezca que el cambio se perdió.
+const hints: Record<string, string> = {
+  company_name: "Dato interno: no se muestra en la web.",
+  address: "Por ahora no se muestra en la web.",
+  city: "No se ve en la página; solo lo lee Google.",
+  department: "No se ve en la página; solo lo lee Google.",
+};
+
 type S = Record<string, string | null>;
 
 function SettingsPage() {
@@ -39,8 +47,8 @@ function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <PageHead title="Configuración" />
-      <Card title="Datos de la tienda">{text.map(([k, l]) => <Field key={k} label={l}><input className={inputCls} value={s[k] ?? ""} onChange={(e) => set(k, e.target.value)} /></Field>)}
-        <Field label="Texto de presentación"><textarea className={areaCls} value={s["about_text"] ?? ""} onChange={(e) => set("about_text", e.target.value)} /></Field>
+      <Card title="Datos de la tienda">{text.map(([k, l]) => <Field key={k} label={l} hint={hints[k]}><input className={inputCls} value={s[k] ?? ""} onChange={(e) => set(k, e.target.value)} /></Field>)}
+        <Field label="Texto de presentación" hint="No se muestra en la web. Para cambiar “Quiénes somos” andá a Textos y fotos."><textarea className={areaCls} value={s["about_text"] ?? ""} onChange={(e) => set("about_text", e.target.value)} /></Field>
       </Card>
       <Card title="Mensajes de WhatsApp">{messages.map(([k, l]) => <Field key={k} label={l}><textarea className={areaCls} rows={2} value={s[k] ?? ""} onChange={(e) => set(k, e.target.value)} /></Field>)}</Card>
       <Card title="Logo y favicon">

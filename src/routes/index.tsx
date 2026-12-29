@@ -7,6 +7,7 @@ import { useT } from "@/data/site-content";
 import { seoPage } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { safeAccent } from "@/lib/color";
+import { splitHeadline } from "@/lib/headline";
 import { heroLinks } from "@/lib/preload";
 
 // Opciones de la portada que se eligen en /admin → Textos y fotos
@@ -23,10 +24,8 @@ export const Route = createFileRoute("/")({
 
 /** Última palabra del titular en rosa: un solo gesto de color que sirve para cualquier texto que escribas en el panel. */
 function Headline({ text, words }: { text: string; words: number }) {
-  const parts = text.trim().split(/\s+/);
-  const n = Math.min(words, parts.length - 1); // siempre queda al menos una palabra sin destacar
-  if (n < 1) return <>{text}</>;
-  return <>{parts.slice(0, -n).join(" ")} <em>{parts.slice(-n).join(" ")}</em></>;
+  const [start, accent] = splitHeadline(text, words);
+  return accent ? <>{start} <em>{accent}</em></> : <>{start}</>;
 }
 
 function Home() {

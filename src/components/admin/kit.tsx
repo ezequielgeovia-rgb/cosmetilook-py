@@ -120,7 +120,7 @@ export function ImagePicker({ url, onChange, folder, label = "Subir imagen" }: {
           const f = e.target.files?.[0]; e.target.value = "";
           if (!f) return;
           setBusy(true);
-          try { onChange(await uploadImage(f, folder)); toast.success("Imagen subida"); } catch (err) { fail(err); } finally { setBusy(false); }
+          try { onChange(await uploadImage(f, folder)); toast.success("Imagen subida. Tocá Guardar para que quede."); } catch (err) { fail(err); } finally { setBusy(false); }
         }} />
         <Button type="button" variant="outline" className="h-11" onClick={() => ref.current?.click()} disabled={busy}>
           {busy ? <Loader2 className="animate-spin" /> : <ImagePlus />} {url ? "Cambiar imagen" : label}

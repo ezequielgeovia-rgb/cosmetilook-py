@@ -58,7 +58,7 @@ export function TaxonomyManager({ table, title, fk, singular }: { table: "catego
             {editing === r.id ? (
               <div className="space-y-2">
                 <input className={inputCls} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} aria-label="Nombre" />
-                <input className={inputCls} value={draft.description} placeholder="Descripción corta" onChange={(e) => setDraft({ ...draft, description: e.target.value })} aria-label="Descripción" />
+                <input className={inputCls} value={draft.description} placeholder={table === "categories" ? "Descripción corta" : "Descripción (no se muestra en la web)"} onChange={(e) => setDraft({ ...draft, description: e.target.value })} aria-label="Descripción" />
                 <div className="flex gap-2"><Button className="h-10" onClick={async () => { await patch(r.id, { name: draft.name.trim(), slug: slugify(draft.name), description: draft.description }, "Guardado"); setEditing(null); }}><Check /> Guardar</Button><Button variant="outline" className="h-10" onClick={() => setEditing(null)}><X /> Cancelar</Button></div>
               </div>
             ) : (

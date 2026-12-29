@@ -10,6 +10,7 @@ import { areaCls, fail, inputCls, PageHead, uploadImage, useRefresh } from "@/co
 import { BODY_FONTS, HEADING_FONTS, googleFontsHref } from "@/data/fonts";
 import { ACCENT_PRESETS, DEFAULT_ACCENT, MIN_ACCENT_CONTRAST, contrastOnHero, isHex } from "@/lib/color";
 import { CONTENT_DEFAULTS, CONTENT_GROUPS, type ContentField } from "@/data/site-content";
+import { splitHeadline } from "@/lib/headline";
 
 export const Route = createFileRoute("/_authenticated/admin/contenido")({ component: ContentPage });
 
@@ -60,6 +61,9 @@ function ContentPage() {
   const valueOf = (f: ContentField) => draft[f.key] ?? saved[f.key] ?? f.default;
   const changed = Object.keys(draft).filter((k) => draft[k] !== (saved[k] ?? CONTENT_DEFAULTS[k]));
   const set = (k: string, v: string) => setDraft((d) => ({ ...d, [k]: v }));
+  // La vista previa del color muestra las palabras que de verdad se destacan en la portada.
+  const current = (k: string) => draft[k] ?? saved[k] ?? CONTENT_DEFAULTS[k] ?? "";
+  const accentSample = splitHeadline(current("home.hero.title") || (CONTENT_DEFAULTS["home.hero.title"] ?? ""), Number(current("home.hero.accent_words")) || 0)[1];
 
   async function save() {
     setSaving(true);
@@ -73,9 +77,9 @@ function ContentPage() {
       }
       if (upserts.length) { const { error } = await db.from("site_content").upsert(upserts, { onConflict: "key" }); if (error) throw error; }
       if (removals.length) { const { error } = await db.from("site_content").delete().in("key", removals); if (error) throw error; }
+      await refresh(); // primero llegan los datos nuevos: así los campos no muestran el texto viejo por un momento
       setDraft({});
-      refresh();
-      toast.success("Cambios guardados. Ya se ven en la web.");
+      toast.success("Cambios guardados. En menos de un minuto se ven en la web (recargá la página).");
     } catch (e) { fail(e); } finally { setSaving(false); }
   }
 
@@ -99,7 +103,7 @@ function ContentPage() {
                     <label className="text-sm font-medium" htmlFor={f.key}>{f.label}</label>
                     {edited && <Button type="button" variant="ghost" className="h-9 gap-1 px-2 text-xs" onClick={() => { set(f.key, f.default); if (f.companion) set(f.companion, ""); }}><RotateCcw size={14} /> Restaurar</Button>}
                   </div>
-                  {f.type === "color" ? <ColorField id={f.key} value={v} onChange={(u) => set(f.key, u)} />
+                  {f.type === "color" ? <ColorField id={f.key} value={v} sample={accentSample} onChange={(u) => set(f.key, u)} />
                     : f.type === "choice" ? <ChoiceField id={f.key} value={v} options={f.options ?? []} onChange={(u) => set(f.key, u)} />
                     : f.type === "image" ? <ImageField value={v} cover={f.cover} onChange={(u) => set(f.key, u)} onCompanion={f.companion ? (u) => set(f.companion!, u) : undefined} />
                     : f.type === "textarea" ? <textarea id={f.key} className={areaCls} rows={3} value={v} onChange={(e) => set(f.key, e.target.value)} />
@@ -145,7 +149,7 @@ function ChoiceField({ id, value, options, onChange }: { id: string; value: stri
 }
 
 /** Muestras de color + "Otro color"; avisa si el color elegido no se leería sobre la portada. */
-function ColorField({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
+function ColorField({ id, value, sample, onChange }: { id: string; value: string; sample: string; onChange: (v: string) => void }) {
   const valid = isHex(value);
   const ratio = valid ? contrastOnHero(value) : 0;
   const readable = valid && ratio >= MIN_ACCENT_CONTRAST;
@@ -163,8 +167,8 @@ function ColorField({ id, value, onChange }: { id: string; value: string; onChan
         </label>
       </div>
       <div className="flex items-center gap-3 rounded-lg px-4 py-3" style={{ background: "#2c1021" }}>
-        <span className="text-2xl font-semibold" style={{ color: readable ? value : DEFAULT_ACCENT }}>oficial</span>
-        <span className="text-xs" style={{ color: "#ffffffb3" }}>así se ve sobre la portada</span>
+        {sample && <span className="text-2xl font-semibold" style={{ color: readable ? value : DEFAULT_ACCENT }}>{sample}</span>}
+        <span className="text-xs" style={{ color: "#ffffffb3" }}>{sample ? "así se ve sobre la portada" : "Ahora no hay ninguna palabra destacada en el título."}</span>
       </div>
       <p className={`text-sm ${readable ? "text-muted-foreground" : "text-destructive"}`}>
         {readable ? `Se lee bien (contraste ${ratio.toFixed(1)}).` : "Con ese color casi no se lee: en la web se usará el rosa original. Elegí uno más claro."}
