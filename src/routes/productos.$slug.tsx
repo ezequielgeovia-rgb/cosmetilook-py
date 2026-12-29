@@ -54,7 +54,7 @@ function ProductPage() {
     <div className="container product-detail">
       <div className="product-gallery">
         <div className="main-product-image"><ProductPhoto product={{ ...product, image: current }} eager/></div>
-        {photos.length > 1 && <div className="gallery-thumbs">{photos.map((u, i) => <button key={u} type="button" className={i === active ? "selected" : ""} onClick={() => setActive(i)} aria-label={`Ver foto ${i + 1}`}><img src={u} alt="" loading="lazy"/></button>)}</div>}
+        {photos.length > 1 && <div className="gallery-thumbs">{photos.map((u, i) => <button key={u} type="button" className={i === active ? "selected" : ""} aria-pressed={i === active} onClick={() => setActive(i)} aria-label={`Ver foto ${i + 1}`}><img src={u} alt="" loading="lazy"/></button>)}</div>}
       </div>
       <div className="product-detail-content">
         <nav className="crumbs" aria-label="Ruta">
@@ -66,7 +66,7 @@ function ProductPage() {
         <StatusBadge status={product.status}/>
         <Price product={product} large/>
         {product.description && <p className="detail-description">{product.description}</p>}
-        <div className="detail-meta"><div><span>Presentación</span><p>{product.presentation || "Pendiente"}</p></div><div><span>Tipo de cabello / necesidad</span><p>{product.hairType.length ? product.hairType.join(", ") : "—"}</p></div></div>
+        {(product.presentation || product.hairType.length > 0) && <div className="detail-meta">{product.presentation && <div><span>Presentación</span><p>{product.presentation}</p></div>}{product.hairType.length > 0 && <div><span>Tipo de cabello / necesidad</span><p>{product.hairType.join(", ")}</p></div>}</div>}
         <div className="detail-actions">
           <AddToCart product={product}/>
           <ConsultButton variant={available ? "outline" : "default"} className={available ? "consult-link is-primary" : "detail-cta"} product={product}/>

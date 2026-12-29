@@ -20,6 +20,7 @@ function Combos() {
       <section className="section container">
         {combos.length ? (
           <div className="product-grid">
+            <h2 className="sr-only">Combos disponibles</h2>
             {combos.map((c) => (
               <ComboCard key={c.id} combo={c} />
             ))}

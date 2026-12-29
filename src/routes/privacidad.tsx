@@ -1,4 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageIntro } from "@/components/site/shared";
+import { ContactDetails, PageIntro } from "@/components/site/shared";
 import { seo } from "@/lib/seo";
-export const Route = createFileRoute("/privacidad")({ head: () => seo("Política de privacidad", "Información provisional sobre privacidad en el sitio de Cosmetilook PY."), component: () => <main><PageIntro eyebrow="INFORMACIÓN LEGAL" title="Política de privacidad"/><div className="container legal-copy"><p>Esta política es provisional y deberá ser revisada y completada antes de publicar el sitio con datos oficiales.</p><h2>Datos que ingresás</h2><p>Los formularios de este sitio preparan un mensaje en WhatsApp. Esta versión no almacena ni envía tus datos a un servidor propio. El envío se completa únicamente si confirmás la conversación en WhatsApp, sujeto a sus políticas.</p><h2>Contacto</h2><p>Para consultas sobre privacidad, utilizá la página de contacto. Los canales oficiales están pendientes de configuración.</p></div></main> });
+
+export const Route = createFileRoute("/privacidad")({
+  head: () => seo("Política de privacidad", "Qué datos guarda Cosmetilook PY cuando hacés una consulta o armás un pedido."),
+  component: Privacy,
+});
+
+function Privacy() {
+  return (
+    <main>
+      <PageIntro title="Política de privacidad" />
+      <div className="container legal-copy">
+        <h2>Consultas</h2>
+        <p>
+          Cuando enviás el formulario de Contacto o de Distribuidores, guardamos lo que escribiste (nombre, WhatsApp y, si
+          los completás, email, ciudad, tipo de negocio y mensaje) para poder responderte.
+        </p>
+        <p>
+          La consulta queda guardada al tocar «Enviar consulta», aunque después no envíes el mensaje en WhatsApp. El
+          mensaje de WhatsApp se envía solo si vos lo confirmás, según las políticas de WhatsApp.
+        </p>
+        <h2>Tu pedido</h2>
+        <p>La lista de productos que armás se guarda en tu navegador. La recibimos solo si la enviás por WhatsApp.</p>
+        <h2>Tus datos</h2>
+        <p>Para consultar, corregir o eliminar tus datos, escribinos:</p>
+        <ContactDetails />
+      </div>
+    </main>
+  );
+}

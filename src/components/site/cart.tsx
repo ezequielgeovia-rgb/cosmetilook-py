@@ -84,8 +84,8 @@ export function AddToCart({ product, className = "" }: { product: Product; class
   if (product.status !== "available") return null;
   if (qty === 0) {
     return (
-      <button ref={addRef} type="button" className={`add-btn ${className}`} onClick={() => { focusNext.current = "plus"; setQty(product.id, 1); }}>
-        <Plus size={16} /> Agregar al pedido
+      <button ref={addRef} type="button" aria-label={`Agregar al pedido: ${product.name}`} className={`add-btn ${className}`} onClick={() => { focusNext.current = "plus"; setQty(product.id, 1); }}>
+        <Plus size={16} /> <span>Agregar<span className="label-extra"> al pedido</span></span>
       </button>
     );
   }

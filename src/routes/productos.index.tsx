@@ -47,7 +47,7 @@ function Products() {
       <PageIntro title={t("products.title")} description={t("products.description")} />
       <section className="container section catalog-section">
         <div className="catalog-toolbar">
-          <div className="search-wrap"><Search size={19} /><input aria-label="Buscar productos" placeholder="Buscar productos" value={query} onChange={e => setQuery(e.target.value)} /></div>
+          <div className="search-wrap"><Search size={19} /><input type="search" name="buscar" autoComplete="off" aria-label="Buscar productos" placeholder="Buscar productos" value={query} onChange={e => setQuery(e.target.value)} /></div>
           <Button type="button" variant="outline" className="filters-toggle" aria-expanded={filtersOpen} aria-controls="filtros" onClick={() => setFiltersOpen(o => !o)}>
             <SlidersHorizontal size={17} /> Filtros{activeFilters > 0 && ` (${activeFilters})`}
           </Button>
@@ -74,6 +74,7 @@ function Products() {
             </select>
           </label>
         </div>
+        <h2 className="sr-only">Resultados</h2>
         {sorted.length
           ? <ProductGrid items={sorted} />
           : <div className="empty-state"><h2>No encontramos productos</h2><p>Probá otra búsqueda o quitá alguno de los filtros.</p><Button variant="outline" onClick={reset}>Ver todos los productos</Button></div>}

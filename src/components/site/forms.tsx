@@ -5,6 +5,9 @@ import { useSettings } from "@/data/catalog";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowUpRight } from "lucide-react";
 
+const AUTOCOMPLETE: Record<string, string> = { Nombre: "name", WhatsApp: "tel", Email: "email", Ciudad: "address-level2", "Tipo de negocio": "off" };
+const PLACEHOLDERS: Record<string, string> = { Nombre: "Ej. María González", WhatsApp: "Ej. 0981 123 456", Email: "Ej. maria@correo.com", Ciudad: "Ej. Villa Elisa", "Tipo de negocio": "Ej. peluquería, reventa…" };
+
 export function InquiryForm({ kind }: { kind: "contacto" | "distribuidores" }) {
   const [sent, setSent] = useState(false);
   const s = useSettings();
@@ -26,12 +29,12 @@ export function InquiryForm({ kind }: { kind: "contacto" | "distribuidores" }) {
   }
   const fields = distributor ? ["Nombre", "WhatsApp", "Ciudad", "Tipo de negocio", "Email"] : ["Nombre", "WhatsApp", "Email"];
   return <form className="inquiry-form" onSubmit={submit}>
-    <p className="form-note">Solo necesitamos tu nombre, WhatsApp y ciudad para conversar. Los demás datos son opcionales.</p>
+    <p className="form-note">Solo necesitamos tu nombre{distributor ? ", WhatsApp y ciudad" : " y WhatsApp"} para conversar. Los demás datos son opcionales.</p>
     <div className="form-grid">{fields.map(field => {
       const required = field === "Nombre" || field === "WhatsApp" || field === "Ciudad";
-      return <label key={field}>{field}{!required && " (opcional)"}<input name={field} type={field === "Email" ? "email" : field === "WhatsApp" ? "tel" : "text"} required={required} maxLength={field === "WhatsApp" ? 60 : field === "Ciudad" ? 120 : 200} placeholder={field === "Tipo de negocio" ? "Ej. peluquería, reventa..." : `Tu ${field.toLowerCase()}`}/></label>;
+      return <label key={field}>{field}{!required && " (opcional)"}<input name={field} type={field === "Email" ? "email" : field === "WhatsApp" ? "tel" : "text"} autoComplete={AUTOCOMPLETE[field]} spellCheck={field === "Email" ? false : undefined} required={required} maxLength={field === "WhatsApp" ? 60 : field === "Ciudad" ? 120 : 200} placeholder={PLACEHOLDERS[field]}/></label>;
     })}</div>
-    <label>Mensaje (opcional)<textarea name="Mensaje" maxLength={4000} rows={3} placeholder="Si querés, contanos qué estás buscando"/></label>
+    <label>Mensaje (opcional)<textarea name="Mensaje" maxLength={4000} rows={3} placeholder="Ej. busco un protector térmico…"/></label>
     <Button type="submit" size="lg" className="form-submit">Enviar consulta <ArrowUpRight size={17}/></Button>
     <p className="form-note">Al continuar, se abrirá WhatsApp con tu mensaje preparado. Confirmá el envío allí.</p>
     {sent && <p role="status" className="form-status">Se preparó tu consulta para WhatsApp. Confirmá el envío allí.</p>}
